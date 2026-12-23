@@ -21,7 +21,7 @@ function updateOverview(v, index, step) {
   const section = $('#sprinter')
   const stage = $('.showroom')
   section.setAttribute('aria-label', v.name)
-  $('.showroom .eyebrow').textContent = v.name
+  $('.showroom .eyebrow').textContent = v.name + ' · ' + v.half + ' € / 12 h'
   $('.showroom h2').textContent = v.model
   $('.drawing').innerHTML = cutout(index, v).replaceAll('outline' + index, 'overview' + index)
   const spec = key => v.specs.find(([k]) => k === key)?.[2]
@@ -44,6 +44,7 @@ function updateOverview(v, index, step) {
   })
   $('.measure span').textContent = rows[stage.dataset.phase || 0][1]
   $('.features [data-book]').dataset.book = v.id
+  section.hidden = false
   if (step) play($('.focusGrid'), [{ opacity: 0.35 }, { opacity: 1 }], 480)
 }
 function initShowcase() {
@@ -54,7 +55,7 @@ function initShowcase() {
     clearTimeout(timer)
     if (paused || document.hidden) return
     timer = setTimeout(() => {
-      if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
+      if ($('dialog[open], #links.open') || $('#sprinter').getBoundingClientRect().bottom <= 0 ||
           $('#direct:active, #featured button:active, .features button:active')) schedule()
       else showcase(1)
     }, 5000)
@@ -99,7 +100,7 @@ function initShowcase() {
   $('#prev').onclick = () => manual(-1)
   $('#next').onclick = () => manual(1)
   swipe(hero, manual)
-  swipe($('.focusCar'), manual)
+  swipe($('#sprinter'), manual)
   hero.onpointermove = (e) => {
     if (motion.matches && e.pointerType === 'mouse')
       $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
