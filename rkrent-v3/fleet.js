@@ -199,32 +199,6 @@ const rows = [
     'Raskaiden tavaroiden siirtoon. Vuokraa erikseen tai pyydä auton mukaan.',
     'galleriaan kalustosivulle-kohtaan-muuttolaatikot-jne',
   ],
-  [
-    5,
-    'Vesijetit',
-    'Tiedustele saatavuutta',
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    'Kuvia RK Rentin galleriasta. Tarkista mallit, kauden saatavuus, ehdot ja hinnat suoraan vuokraamosta.',
-    'sparkit rxp3 rxp8 rxp9 rxp10 rxp11 rxp13 rxp14 rxp16 rxp3001 rxp3003 spark spark2 spark3 spark4 spark6 spark7 spark8 spark9 sparkit2 sparkit3 trixx trixx2 trixx3 trixx4 trixx5 trixx6 trixx7',
-  ],
-  [
-    5,
-    'Vesijettitrailerit',
-    'Tiedustele saatavuutta',
-    null,
-    null,
-    null,
-    null,
-    null,
-    null,
-    'Kysy vuokraamosta trailerien mitat, ajokorttivaatimus, saatavuus ja hinta.',
-    'traikku2 traikku3',
-  ],
 ]
 export const fleet = rows.map(
   ([group, name, model, lic, seats, kg, size, half, day, description, photos, volume], i) => {

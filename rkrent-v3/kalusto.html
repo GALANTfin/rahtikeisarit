@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Vuokrakalusto – RK Rent | Nokia, Pirkanmaa</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#111214" />
+    <link rel="icon" href="img/logo.png" />
+    <link rel="preload" as="font" href="fonts/barlow-condensed-800.woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="booking.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="etusivu">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="./"
+          ><img width="80" height="70" src="img/logo.png" alt="RK Rent – etusivu"
+        /></a>
+        <nav id="links">
+          <a href="./">Etusivu</a><a href="kalusto.html" class="active" aria-current="page">Kalusto</a
+          ><button data-book="0">Varauskalenteri</button><a href="./#info">Vuokrausinfo</a
+          ><a href="#yhteys">Yhteystiedot</a>
+        </nav>
+        <a class="phone" href="tel:+358405514877"><i data-i="phone"></i>040 5514 877</a>
+        <button class="btn gold" data-book="0">Varaa nyt <i data-i="up"></i></button>
+        <button id="menu" aria-label="Valikko" aria-controls="links" aria-expanded="false">
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="kalusto" class="wrap pad">
+        <div class="sectionhead">
+          <div>
+            <a class="eyebrow" href="./">← Etusivulle</a>
+            <h1>Vuokrakalusto</h1>
+          </div>
+          <button class="compare btn outline"><i data-i="compare"></i>Vertaa ajoneuvoja</button>
+        </div>
+        <div id="filters" class="filters"></div>
+        <div id="cards"></div>
+      </section>
+    </main>
+    <footer class="dark" id="yhteys">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Yhteystiedot</div>
+            <h2>Ota yhteyttä</h2>
+          </div>
+          <div>
+            <a href="tel:+358405514877">040 5514 877</a><a href="mailto:info@rkrent.fi">info@rkrent.fi</a
+            ><a class="link" href="https://wa.me/358405514877">WhatsApp <i data-i="up"></i></a>
+          </div>
+          <div>
+            Vasarakatu 8 D<br />37150 Nokia, Suomi<a
+              class="link"
+              href="https://www.google.com/maps/dir/?api=1&destination=Vasarakatu+8+D+37150+Nokia+Finland"
+              >Ajo-ohjeet <i data-i="up"></i
+            ></a>
+          </div>
+        </div>
+        <div class="end">
+          <img src="img/logo.png" width="56" height="49" alt="RK Rent" /><span
+            >Rahtikeisarit Oy · Y-tunnus 2924316-1</span
+          ><button data-legal="privacy">Tietosuojaseloste</button
+          ><button data-legal="terms">Vuokrausehdot</button><a href="#etusivu">Takaisin ylös ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="detail" aria-label="Kaluston tiedot"></dialog>
+    <dialog id="comparison" aria-label="Kaluston vertailu"></dialog>
+    <dialog id="booking" aria-label="Varauskalenteri"></dialog>
+    <dialog id="legal" aria-labelledby="legalTitle">
+      <button class="close round" aria-label="Sulje"><i data-i="close"></i></button>
+      <div id="legalContent"></div>
+    </dialog>
+    <template id="terms"
+      ><h2 id="legalTitle">Vuokrausehdot</h2>
+      <p>
+        Vuokraajan tulee olla vähintään 18-vuotias. Henkilöllisyys tarkastetaan noudon yhteydessä. Ajoneuvon
+        kuljettajalla on oltava voimassa oleva, ajoneuvolle sopiva ajokortti. Tarkista perävaunua varten myös
+        yhdistelmän massat ja vetoauton vetokyky.
+      </p>
+      <p>
+        Autojen vuokra-aika on vähintään 6 tuntia. Varaukset vahvistetaan kirjallisesti. Maksu noudettaessa
+        tai varauksen yhteydessä. Kortti ja MobilePay käyvät, yrityksille laskutus sopimuksen mukaan.
+      </p>
+      <p>
+        Auton hintaan sisältyy 300 km. Lisäkilometrit 0,30 €/km. Polttoaine maksetaan erikseen. Auto
+        luovutetaan ja palautetaan täyteen tankattuna.
+      </p>
+      <p>
+        Vakuutuksen omavastuu on autoissa 2 000 €, peräkärryissä ja trailereissa 500 €. Auton omavastuun
+        puolitus alkaen 20 €, poisto alkaen 40 €.
+      </p>
+      <p>Demo ei muodosta vuokrasopimusta. Varmista lopulliset hinnat ja ehdot vuokraamolta.</p>
+      <a class="link" href="https://rkrent.fi/info/">RK Rentin vuokrausinfo ↗</a></template
+    >
+    <template id="privacy"
+      ><h2 id="legalTitle">Tietosuojaseloste</h2>
+      <p>
+        RK Rentin esittelysivulla ei pyydetä yhteystietoja. Kalenterissa näkyvät vain kalusto ja
+        varaustilanne. Älä syötä henkilötietoja demoon.
+      </p>
+      <p>
+        Supabase tallentaa testivarauksen tunnisteet, ajan, kaluston, lisävarustetoiveet ja hinnan. Aika
+        vapautuu 30 minuutissa. Yli vuorokauden vanhat testitiedot poistetaan seuraavan varauksen yhteydessä.
+        Testivarauksesta lähtee FormSubmitin kautta ilmoitus demon ylläpitäjälle.
+      </p>
+      <p>
+        Selain säilyttää varausluonnoksen ja peruutukseen tarvittavan tunnisteen välilehden istunnon ajan.
+        GitHub Pages ja muut tekniset palveluntarjoajat voivat käsitellä yhteyden teknisiä tietoja, kuten
+        IP-osoitetta.
+      </p>
+      <p>
+        Vuokrauspalvelua koskevat tiedustelut voi osoittaa Rahtikeisarit Oy:lle, Vasarakatu 8 D, 37150 Nokia,
+        info@rkrent.fi.
+      </p>
+      <a class="link" href="https://rkrent.fi/rekisteriseloste/">RK Rentin rekisteriseloste ↗</a></template
+    >
+    <!-- Inert until the production service and privacy policy have been approved. -->
+    <template id="customerFields"
+      ><fieldset disabled>
+        <legend>Varaajan tiedot</legend>
+        <label>Etu- ja sukunimi<input required autocomplete="name" name="name" /></label>
+        <label>Sähköposti<input required type="email" autocomplete="email" name="email" /></label>
+        <label>Puhelinnumero<input required type="tel" autocomplete="tel" name="phone" /></label>
+        <label>Yritys (valinnainen)<input autocomplete="organization" name="company" /></label>
+        <label>Lisätiedot<textarea name="notes"></textarea></label></fieldset
+    ></template>
+  </body>
+</html>

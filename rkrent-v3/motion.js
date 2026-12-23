@@ -10,7 +10,7 @@ const reveal = (el, delay = 0) =>
   play(
     el,
     [
-      { clipPath: 'inset(0 0 100% 0)', transform: right ? 'translateX(65%)' : 'translateY(18px)' },
+      { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(18px)' },
       { clipPath: 'inset(0)', transform: 'none' },
     ],
     720,

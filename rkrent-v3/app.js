@@ -17,61 +17,63 @@ const action = (v) =>
   v.day
     ? `<button class="btn gold" data-book="${v.id}">Varaa ${icon('arrow')}</button>`
     : `<a class="btn gold" href="https://wa.me/358405514877?text=${encodeURIComponent('Hei! Haluaisin kysyä lisää aiheesta ' + v.name.toLowerCase() + '.')}">Kysy lisää ${icon('up')}</a>`
-const motion = matchMedia('(prefers-reduced-motion:no-preference)')
-const hero = $('.hero')
-let slide = 0, timer, visible = false, paused = false
-function schedule() {
-  clearTimeout(timer)
-  if (!visible || paused || !motion.matches || document.hidden) return
-  timer = setTimeout(() => {
-    if ($('dialog[open], #links.open, #featured:focus-within, #direct:focus-visible') ||
-        (matchMedia('(hover:hover)').matches && $('#featured:hover, #direct:hover'))) schedule()
-    else showcase(1)
-  }, 4000)
-}
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting
-  schedule()
-}).observe($('.scene'))
-document.addEventListener('visibilitychange', schedule)
-motion.addEventListener('change', schedule)
-hero.addEventListener('pointerdown', () => clearTimeout(timer))
-for (const event of ['pointerup', 'pointercancel']) window.addEventListener(event, schedule)
-const toggle = document.createElement('button')
-toggle.className = 'round rotation'
-function rotationLabel() {
-  toggle.textContent = paused ? '▶' : 'Ⅱ'
-  toggle.setAttribute('aria-label', paused ? 'Jatka automaattista vaihtoa' : 'Pysäytä automaattinen vaihto')
-  $('#featured').setAttribute('aria-live', paused || !motion.matches ? 'polite' : 'off')
-}
-toggle.onclick = () => {
-  paused = !paused
+function initShowcase() {
+  const motion = matchMedia('(prefers-reduced-motion:no-preference)')
+  const hero = $('.hero')
+  let slide = 0, timer, visible = false, paused = false
+  function schedule() {
+    clearTimeout(timer)
+    if (!visible || paused || !motion.matches || document.hidden) return
+    timer = setTimeout(() => {
+      if ($('dialog[open], #links.open, #featured:focus-within, #direct:focus-visible') ||
+          (matchMedia('(hover:hover)').matches && $('#featured:hover, #direct:hover'))) schedule()
+      else showcase(1)
+    }, 3000)
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting
+    schedule()
+  }).observe($('.scene'))
+  document.addEventListener('visibilitychange', schedule)
+  motion.addEventListener('change', schedule)
+  hero.addEventListener('pointerdown', () => clearTimeout(timer))
+  for (const event of ['pointerup', 'pointercancel']) window.addEventListener(event, schedule)
+  const toggle = document.createElement('button')
+  toggle.className = 'round rotation'
+  function rotationLabel() {
+    toggle.textContent = paused ? '▶' : 'Ⅱ'
+    toggle.setAttribute('aria-label', paused ? 'Jatka automaattista vaihtoa' : 'Pysäytä automaattinen vaihto')
+    $('#featured').setAttribute('aria-live', paused || !motion.matches ? 'polite' : 'off')
+  }
+  toggle.onclick = () => {
+    paused = !paused
+    rotationLabel()
+    schedule()
+  }
+  $('#next').after(toggle)
+  motion.addEventListener('change', rotationLabel)
   rotationLabel()
-  schedule()
-}
-$('#next').after(toggle)
-motion.addEventListener('change', rotationLabel)
-rotationLabel()
-function showcase(step = 0) {
-  slide = (slide + step + slides.length) % slides.length
-  const v = vehicle(slides[slide][0])
-  $('.studio').classList.toggle('reverse', v.id === 10)
-  switchVehicle(v, cutout(slide, v), step)
-  $('#num').textContent = '0' + (slide + 1)
-  $('.track').style.setProperty('--pos', slide)
-  $('#direct').dataset.book = v.id
-  $('#featured').innerHTML =
-    `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
-  instruments(step)
-  schedule()
-}
-showcase()
-$('#prev').onclick = () => showcase(-1)
-$('#next').onclick = () => showcase(1)
-swipe($('.scene'), showcase)
-hero.onpointermove = (e) => {
-  if (motion.matches && e.pointerType === 'mouse')
-    $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
+  function showcase(step = 0) {
+    slide = (slide + step + slides.length) % slides.length
+    const v = vehicle(slides[slide][0])
+    $('.studio').classList.toggle('reverse', v.id === 10)
+    switchVehicle(v, cutout(slide, v), step)
+    $('#num').textContent = '0' + (slide + 1)
+    $('.track').style.setProperty('--pos', slide)
+    $('#direct').dataset.book = v.id
+    $('#featured').innerHTML =
+      `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
+    instruments(step)
+    schedule()
+  }
+  showcase()
+  $('#prev').onclick = () => showcase(-1)
+  $('#next').onclick = () => showcase(1)
+  swipe($('.scene'), showcase)
+  hero.onpointermove = (e) => {
+    if (motion.matches && e.pointerType === 'mouse')
+      $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
+  }
 }
 function menu(toggle = false) {
   const open = toggle && !$('#links').classList.contains('open')
@@ -117,7 +119,12 @@ function catalog(g = 0) {
     )
   }
 }
-catalog()
+if ($('#cards')) catalog()
+else {
+  if (location.hash === '#kalusto') location.replace('kalusto.html')
+  initShowcase()
+  initHome()
+}
 function detail(v) {
   const dialog = $('#detail')
   dialog.innerHTML =
@@ -232,39 +239,42 @@ document.addEventListener('click', (e) => {
     book(+b.dataset.book)
   }
 })
-$('.drawing').innerHTML = cutout(0, vehicle(2)).replaceAll('outline0', 'sprinterSpec')
-initMotion()
-if (sessionStorage.rk3Open) book()
-
-// General fleet pictures are kept separate from model-specific galleries.
-const archive = [
-  'company',
-  'kalustosivun-paakuva',
-  'galleriaan2',
-  'etusivu-alas-oikealle',
-  'galleriaan1',
-  'infosivun-alas-oikealle',
-  'lmx1',
-  'lmx3',
-  'lmx4',
-  'lmx5',
-  'lmx6',
-  'lmx7',
-  'lmx8',
-]
-let photo = 0
-function browse(n) {
-  photo = (photo + n + archive.length) % archive.length
-  const img = $('.archive img')
-  img.onload = () => {
-    img.classList.toggle('portrait', img.naturalHeight > img.naturalWidth)
-    play(img, [{ clipPath: 'inset(0 95% 0 0)' }, { clipPath: 'inset(0)' }], 460)
+function initHome() {
+  $('.drawing').innerHTML = cutout(0, vehicle(2)).replaceAll('outline0', 'sprinterSpec')
+  initMotion()
+  
+  
+  // General fleet pictures are kept separate from model-specific galleries.
+  const archive = [
+    'company',
+    'kalustosivun-paakuva',
+    'galleriaan2',
+    'etusivu-alas-oikealle',
+    'galleriaan1',
+    'infosivun-alas-oikealle',
+    'lmx1',
+    'lmx3',
+    'lmx4',
+    'lmx5',
+    'lmx6',
+    'lmx7',
+    'lmx8',
+  ]
+  let photo = 0
+  function browse(n) {
+    photo = (photo + n + archive.length) % archive.length
+    const img = $('.archive img')
+    img.onload = () => {
+      img.classList.toggle('portrait', img.naturalHeight > img.naturalWidth)
+      play(img, [{ clipPath: 'inset(0 95% 0 0)' }, { clipPath: 'inset(0)' }], 460)
+    }
+    img.src = 'img/' + archive[photo] + '.webp'
+    img.alt = photo
+      ? 'RK Rentin vuokrakalustoa, kuva ' + (photo + 1)
+      : 'Rahtikeisareiden kuljetuskalustoa Nokialla'
+    $('.archiveNav span').textContent = String(photo + 1).padStart(2, '0') + ' / ' + archive.length
   }
-  img.src = 'img/' + archive[photo] + '.webp'
-  img.alt = photo
-    ? 'RK Rentin vuokrakalustoa, kuva ' + (photo + 1)
-    : 'Rahtikeisareiden kuljetuskalustoa Nokialla'
-  $('.archiveNav span').textContent = String(photo + 1).padStart(2, '0') + ' / ' + archive.length
+  $$('.archiveNav button').forEach((el, i) => (el.onclick = () => browse(i ? 1 : -1)))
+  swipe($('.archive'), browse)
 }
-$$('.archiveNav button').forEach((el, i) => (el.onclick = () => browse(i ? 1 : -1)))
-swipe($('.archive'), browse)
+if (sessionStorage.rk3Open) book()

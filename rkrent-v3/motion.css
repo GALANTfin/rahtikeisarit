@@ -573,3 +573,12 @@ nav :is(button, a):hover:after {
 @media (prefers-reduced-motion: reduce) {
   .rotation { display: none; }
 }
+#kalusto h1 { font: var(--display); margin-top: 10px; }
+#kalusto a.eyebrow { display: inline-flex; align-items: center; min-height: 36px; }
+@media (max-width: 740px) {
+  #kalusto { padding-top: 22px; }
+  #kalusto h1 { font-size: 9vw; }
+  #kalusto .sectionhead { align-items: flex-end; flex-wrap: wrap; }
+  .intro .actions { flex-wrap: wrap; }
+  .intro .actions .btn { padding-inline: 12px; gap: 6px; }
+}
