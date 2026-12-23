@@ -388,10 +388,10 @@ nav :is(button, a):hover:after {
     gap: 6px;
   }
   .card .body {
-    padding: 19px;
+    padding: 21px;
   }
   #cards {
-    gap: 18px;
+    gap: 26px;
   }
   .focusGrid {
     display: block;
@@ -566,4 +566,10 @@ nav :is(button, a):hover:after {
   .probe {
     display: none;
   }
+}
+
+#detail .description { touch-action: pan-y pinch-zoom; }
+.rotation { font: 600 14px sans-serif; }
+@media (prefers-reduced-motion: reduce) {
+  .rotation { display: none; }
 }

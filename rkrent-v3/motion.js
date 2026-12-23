@@ -10,7 +10,7 @@ const reveal = (el, delay = 0) =>
   play(
     el,
     [
-      { clipPath: 'inset(0 0 100% 0)', transform: 'translateY(18px)' },
+      { clipPath: 'inset(0 0 100% 0)', transform: right ? 'translateX(65%)' : 'translateY(18px)' },
       { clipPath: 'inset(0)', transform: 'none' },
     ],
     720,
@@ -115,18 +115,11 @@ const observer = new IntersectionObserver(
       observer.unobserve(el)
       if (el.matches('h2')) reveal(el)
       else if (el.matches('.card')) {
-        const delay = Number(el.style.getPropertyValue('--i')) * 70
-        play(
-          el,
-          [
-            { opacity: 0, transform: 'translate3d(0,34px,0)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          620,
-          delay,
-        )
-        play(el.querySelector('img'), [{ scale: 1.09 }, { scale: 1 }], 830, delay)
-        el.querySelectorAll('.specs span').forEach((s, i) => rise(s, delay + 95 + i * 55))
+        play(el, [
+          { opacity: 0.15, translate: '0 10px' },
+          { opacity: 1, translate: '0 0' },
+        ], 760, innerWidth < 760 ? 0 : Number(el.style.getPropertyValue('--i')) * 40,
+        'cubic-bezier(.25,.55,.35,1)')
       } else if (el.matches('.features article')) {
         reveal(el.querySelector('h3'))
         rise(el.querySelector('p'), 130)
@@ -142,15 +135,15 @@ export function watchCards() {
 export function unwatchCards() {
   $$('.card').forEach((el) => observer.unobserve(el))
 }
-export function closePanel(el) {
+export function closePanel(el, right = false) {
   if (!el.open || el.dataset.closing) return
   const animation = play(
     el,
     [
       { transform: 'none', opacity: 1 },
-      { transform: 'translateY(18px)', opacity: 0 },
+      { transform: right ? 'translateX(65%)' : 'translateY(18px)', opacity: 0 },
     ],
-    165,
+    right ? 230 : 165,
   )
   if (!animation) {
     el.close()

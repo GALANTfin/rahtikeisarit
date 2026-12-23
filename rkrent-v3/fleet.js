@@ -149,7 +149,7 @@ const rows = [
   ],
   [
     4,
-    'Kuomukärry',
+    'Peräkärry',
     'Brentex',
     null,
     null,

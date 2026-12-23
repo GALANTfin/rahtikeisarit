@@ -17,7 +17,41 @@ const action = (v) =>
   v.day
     ? `<button class="btn gold" data-book="${v.id}">Varaa ${icon('arrow')}</button>`
     : `<a class="btn gold" href="https://wa.me/358405514877?text=${encodeURIComponent('Hei! Haluaisin kysyä lisää aiheesta ' + v.name.toLowerCase() + '.')}">Kysy lisää ${icon('up')}</a>`
-let slide = 0
+const motion = matchMedia('(prefers-reduced-motion:no-preference)')
+const hero = $('.hero')
+let slide = 0, timer, visible = false, paused = false
+function schedule() {
+  clearTimeout(timer)
+  if (!visible || paused || !motion.matches || document.hidden) return
+  timer = setTimeout(() => {
+    if ($('dialog[open], #links.open, #featured:focus-within, #direct:focus-visible') ||
+        (matchMedia('(hover:hover)').matches && $('#featured:hover, #direct:hover'))) schedule()
+    else showcase(1)
+  }, 4000)
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting
+  schedule()
+}).observe($('.scene'))
+document.addEventListener('visibilitychange', schedule)
+motion.addEventListener('change', schedule)
+hero.addEventListener('pointerdown', () => clearTimeout(timer))
+for (const event of ['pointerup', 'pointercancel']) window.addEventListener(event, schedule)
+const toggle = document.createElement('button')
+toggle.className = 'round rotation'
+function rotationLabel() {
+  toggle.textContent = paused ? '▶' : 'Ⅱ'
+  toggle.setAttribute('aria-label', paused ? 'Jatka automaattista vaihtoa' : 'Pysäytä automaattinen vaihto')
+  $('#featured').setAttribute('aria-live', paused || !motion.matches ? 'polite' : 'off')
+}
+toggle.onclick = () => {
+  paused = !paused
+  rotationLabel()
+  schedule()
+}
+$('#next').after(toggle)
+motion.addEventListener('change', rotationLabel)
+rotationLabel()
 function showcase(step = 0) {
   slide = (slide + step + slides.length) % slides.length
   const v = vehicle(slides[slide][0])
@@ -29,13 +63,13 @@ function showcase(step = 0) {
   $('#featured').innerHTML =
     `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
   instruments(step)
+  schedule()
 }
 showcase()
 $('#prev').onclick = () => showcase(-1)
 $('#next').onclick = () => showcase(1)
 swipe($('.scene'), showcase)
-const motion = matchMedia('(prefers-reduced-motion:no-preference)')
-$('.hero').onpointermove = (e) => {
+hero.onpointermove = (e) => {
   if (motion.matches && e.pointerType === 'mouse')
     $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
 }
@@ -121,7 +155,23 @@ function detail(v) {
   if (v.photos.length > 1) {
     $('.back').onclick = () => move(-1)
     $('.forward').onclick = () => move(1)
-    swipe($('.large'), move)
+  }
+  let start
+  dialog.ontouchstart = (e) => {
+    start = e.touches.length === 1 && !e.target.closest('.thumbs') ? e.touches[0] : null
+  }
+  dialog.ontouchcancel = () => { start = null }
+  dialog.ontouchend = (e) => {
+    if (!start) return
+    const { clientX, clientY } = start
+    start = null
+    const dx = e.changedTouches[0].clientX - clientX
+    const dy = e.changedTouches[0].clientY - clientY
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.6) return
+    const gallery = e.target.closest('.large') && v.photos.length > 1
+    if (dx > 0 && (!gallery || current === 0 || clientX < dialog.getBoundingClientRect().left + 48))
+      closePanel(dialog, true)
+    else if (gallery) move(-Math.sign(dx))
   }
   dialog.onkeydown = (e) => {
     if (e.key === 'ArrowRight') move(1)
