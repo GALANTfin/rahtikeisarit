@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RK Rent • Autovuokraamo Nokialla</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#111214">
+<link rel="icon" href="img/logo.png"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap row"><a href="#" aria-label="RK Rent etusivu"><img width="68" height="68" src="img/logo.png" alt="RK Rent"></a>
+<nav><a href="#kalusto">Kalusto</a><a href="#info">Vuokrausinfo</a><a href="#yhteys">Yhteystiedot</a></nav>
+<a class="phone" href="tel:+358405514877">040 5514 877</a>
+<button class="gold" data-book>Varaa auto <span class="up">→</span></button><button aria-label="Valikko" aria-expanded="false" id="menu">☰</button></div></header>
+<main>
+<section class="hero"><div class="wrap stage">
+<div class="copy"><small>Nokia &nbsp; / &nbsp; Kolmenkulma</small>
+<h1>Vuokraa<br><em>paikalliselta.</em></h1>
+<p>Pakettiautot, kuorma-autot ja peräkärryt muuttoon ja kuljetuksiin Nokialta, Tampereen kupeesta.</p>
+<a class="gold" href="#kalusto">Katso kalusto <span>↓</span></a>
+</div>
+<div class="art"><div class="stripes"></div>
+<svg viewBox="110 85 830 550" role="img" aria-label="RK Rentin valkoinen Mercedes-Benz Sprinter">
+<defs><clipPath id="body"><path d="M147 349 Q142 260 161 201 Q163 189 181 186 Q333 147 442 131 Q467 131 567 153 Q630 165 663 212 L751 306 Q811 326 853 356 L862 375 L863 405 L887 405 Q897 411 891 440 L884 452 L881 472 L870 485 L865 504 L834 525 L828 520 Q717 555 651 540 Q635 580 583 570 Q547 563 535 524 L513 532 L510 502 L255 424 Q251 456 225 453 Q211 450 208 426 L199 425 L198 405 Q154 395 150 379Z"/></clipPath>
+<radialGradient id="shade"><stop/><stop offset="1" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="517" cy="498" rx="430" ry="81" transform="rotate(13 517 498)" fill="url(#shade)"/>
+<ellipse cx="612" cy="566" rx="117" ry="15" fill="url(#shade)"/>
+<image href="img/3.webp" width="1024" height="768" clip-path="url(#body)"/></svg>
+<a href="#kalusto" id="featured">MB Sprinter &nbsp; / &nbsp; Pakettiauto L &nbsp; →</a></div>
+</div></section>
+<div class="wrap"><div class="quick">
+<label>Ajoneuvo<select id="vehicle"></select></label>
+<label>Noutopäivä<input id="date" type="date"></label>
+<label>Vuokra-aika<select id="duration"></select></label>
+<button class="gold" data-book>Katso vapaat ajat <span>→</span></button>
+</div>
+<section id="kalusto"><small>01 &nbsp; / &nbsp; Vuokrattavana</small><h2>Valitse kalusto</h2>
+<div id="tabs"></div><div id="cards"></div>
+<p>Tarvitsetko muuttolaatikoita (5 € / 10 kpl / vrk) tai nokkakärryt (10 € / vrk)? <a href="#yhteys">Kysy lisää →</a></p></section>
+<section id="info" class="split"><div><small>02 &nbsp; / &nbsp; Hyvä tietää</small><h2>Vuokrausinfo</h2><a href="https://rkrent.fi/info/">Kaikki vuokrausehdot →</a></div>
+<div><details open><summary>Mistä noudan auton?</summary><p>Vasarakatu 8 D, Nokia. Voit jättää oman autosi vuokrauksen ajaksi aidatulle pihalle, jossa on kameravalvonta.</p></details>
+<details><summary>Mitä vuokraan sisältyy?</summary><p>Auton vuokraan sisältyy 300 km. Lisäkilometrit maksavat 0,30 €/km. Saat auton tankki täynnä ja palautat sen täyteen tankattuna. Polttoaine ei sisälly hintaan.</p></details>
+<details><summary>Mitä tarvitsen mukaan?</summary><p>Vuokraajan on oltava vähintään 18-vuotias. Ota mukaan henkilöllisyystodistus ja ajoneuvolle sopiva ajokortti. Voit maksaa noudon yhteydessä kortilla tai MobilePaylla.</p></details>
+<details><summary>Onko kalusto vakuutettu?</summary><p>Kyllä. Omavastuu on autoissa 2 000 € ja peräkärryissä 500 €. Kysy mahdollisuudesta pienentää auton omavastuuta.</p></details>
+<details><summary>Saanko auton kuljettajan kanssa?</summary><p>Kyllä. Rahtikeisarit Oy auttaa myös muutoissa ja kuljetuksissa. Kuljettajan hinta alkaa 35 eurosta tunnilta.</p><a href="../">Tutustu Rahtikeisareihin →</a></details>
+<details><summary>Voinko vuokrata vain kuudeksi tunniksi?</summary><p>Kyllä. Kysy lyhyistä ja pidemmistä vuokra-ajoista sekä hinnasta suoraan puhelimitse. Vahvistamme varaukset kirjallisesti.</p></details></div></section>
+</div></main>
+<footer id="yhteys"><div class="wrap split"><div><small>03 &nbsp; / &nbsp; Yhteystiedot</small><h2>Ota yhteyttä</h2><a class="gold" href="tel:+358405514877">040 5514 877 <span class="up">→</span></a></div>
+<div><h3>Rahtikeisarit Oy</h3><a href="https://maps.google.com/?q=Vasarakatu+8+D+Nokia">Vasarakatu 8 D, 37150 Nokia →</a><p><a href="mailto:info@rkrent.fi">info@rkrent.fi</a> &nbsp; · &nbsp; <a href="https://wa.me/358405514877">WhatsApp →</a></p>Y-tunnus 2924316-1 &nbsp; · &nbsp; <a href="https://rkrent.fi/rekisteriseloste/">Rekisteriseloste</a></div></div></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Sulje">×</button><small>RK Rent / Demo</small><h3 id="heading">Varauskalenteri</h3>
+<p>Testivaraus lukitsee ajan 30 minuutiksi. Se ei ole oikea vuokraus. <a href="https://rkrent.fi/yhteystiedot/">Oikeat varaukset →</a></p>
+<div id="chooser"><label>Ajoneuvo<select id="model"></select></label>
+<label>Vuokra-aika<select id="length"></select></label>
+<div class="row"><button id="prev" aria-label="Edellinen kuukausi">←</button><strong id="month"></strong><button id="next" aria-label="Seuraava kuukausi">→</button></div>
+<div id="calendar"></div><h4>Noutoaika · Suomen aika</h4><div id="times"></div>
+<p id="summary"></p></div>
+<div role="status" id="status"></div><button id="submit" class="gold" disabled>Tee testivaraus</button>
+</dialog></body></html>
