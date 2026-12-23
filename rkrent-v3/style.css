@@ -447,7 +447,7 @@ em {
 .track:before {
   content: '';
   display: block;
-  width: 16.666%;
+  width: calc(100% / var(--count, 13));
   height: 100%;
   background: var(--gold);
   transform: translateX(calc(var(--pos) * 100%));

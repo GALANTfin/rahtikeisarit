@@ -9,7 +9,7 @@ import {
 } from './motion.js?v=compact7'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js'
+import { slides, cutout } from './studio.js?v=fleet13'
 import { book } from './booking.js'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`
@@ -20,6 +20,8 @@ const action = (v) =>
 function initShowcase() {
   const motion = matchMedia('(prefers-reduced-motion:no-preference)')
   const hero = $('.hero')
+  $('.controls span').textContent = slides.length
+  $('.track').style.setProperty('--count', slides.length)
   let slide = 0, timer, paused = false
   function schedule() {
     clearTimeout(timer)
@@ -28,7 +30,7 @@ function initShowcase() {
       if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
           $('#direct:active, #featured button:active')) schedule()
       else showcase(1)
-    }, 5000)
+    }, 3000)
   }
   document.addEventListener('visibilitychange', schedule)
   window.addEventListener('pageshow', schedule)
@@ -50,9 +52,9 @@ function initShowcase() {
   function showcase(step = 0) {
     slide = (slide + step + slides.length) % slides.length
     const v = vehicle(slides[slide][0])
-    $('.studio').classList.toggle('reverse', v.id === 10)
+    $('.studio').classList.toggle('reverse', [8, 9, 10, 11].includes(v.id))
     switchVehicle(v, cutout(slide, v), step)
-    $('#num').textContent = '0' + (slide + 1)
+    $('#num').textContent = String(slide + 1).padStart(2, '0')
     $('.track').style.setProperty('--pos', slide)
     $('#direct').dataset.book = v.id
     $('#featured').innerHTML =
