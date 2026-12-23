@@ -1316,6 +1316,7 @@ h1 {
     gap: 16px;
   }
   .end img {
+    height: auto;
     width: 46px;
   }
   .end span {

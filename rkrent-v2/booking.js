@@ -86,7 +86,7 @@ function changeTime(key, e) {
     }
     state[key] = t
   }
-  error = ''
+  error = t ? '' : 'Päivä ei ole valittavissa. Tarkista vuokra-aika.'
   render()
 }
 function adjust(id) {
@@ -323,6 +323,15 @@ async function refresh() {
     const data = await rpc('rk2_calendar')
     if (seq !== generation) return
     if (!Array.isArray(data) || !data.length) throw Error()
+    // PostgREST serialises tstzrange endpoints as ISO strings, the planner uses epoch ms.
+    for (const unit of data) {
+      unit.blocks = unit.blocks.map(([start, end]) => {
+        const a = Date.parse(start),
+          b = Date.parse(end)
+        if (!(a < b)) throw Error('Virheellinen aikaväli')
+        return [a, b]
+      })
+    }
     const changed = JSON.stringify(data) !== JSON.stringify(units)
     units = data
     if (receipt && Date.parse(receipt.expires) <= Date.now()) {
@@ -333,7 +342,7 @@ async function refresh() {
     if (changed && !receipt && !pending) render()
     if (receipt && receipt.key) {
       const current = await rpc('rk2_status', { k: receipt.key })
-      if (seq === generation && current?.state === 'ended') reset('Testivaraus on päättynyt.')
+      if (seq === generation && (!current || current.state === 'ended')) reset('Testivaraus on päättynyt.')
     }
   } catch {
     if (seq !== generation || receipt || pending) return
@@ -351,8 +360,8 @@ async function transaction(cancel = false) {
   $('#feedback').textContent = 'Käsitellään…'
   try {
     if (cancel) {
-      await rpc('rk_cancel', { k: receipt.key })
-      reset('Testivaraus on poistettu.')
+      const cancelled = await rpc('rk_cancel', { k: receipt.key })
+      reset(cancelled ? 'Testivaraus on poistettu.' : 'Testivaraus ei ole enää voimassa.')
     } else {
       const { id, start, end, gear } = state
       pending = pending || crypto.randomUUID()

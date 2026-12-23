@@ -24,3 +24,7 @@ The migration has **already run** on RK Rent Demo. The file in server is a conso
 2. Keep the demo intact. Provision isolated production storage, RLS, durable bookings, inventory-backed extras, authenticated cancellation and staff operations, server-side validation, abuse protection and retention policies. Never expose a service-role key. Remove the hold expiry and purge logic from the production contract.
 3. Add a production adapter alongside api.js. Use the same calendar and review components. Enable the inert customerFields template only after implementing secure customer data processing and consent. Configure the approved transactional mail destination and delivery monitoring on the server. Confirm payment and written acceptance before showing a commercial confirmation.
 4. Test concurrency, receipts, backups, accessibility, mobile Safari and Finnish DST in staging. Switch the deployment to the reviewed adapter only after sign-off. Remove noindex for production. The current demo cannot become a real booking system by changing the email address.
+
+## Notification monitoring
+
+The follow-up migration server/retry.sql is installed on the demo. The private cron job rk2-retry-demo-mail checks every three minutes for an explicit HTTP 5xx from FormSubmit. It queues at most one retry per active demo hold and records retry_id. Released or expired bookings are skipped. This is best-effort delivery, independent of the database confirmation. An administrator can disable it with `select cron.unschedule('rk2-retry-demo-mail')`.

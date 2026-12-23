@@ -43,3 +43,24 @@ with sync_playwright() as pw:
     assert not page.is_enabled('#submit')
     print('Browser checks complete', errors)
     assert not errors
+    # Regression: ISO response timestamps, inclusive pickup and exclusive return.
+    page.click('#booking .close')
+    page.clock.set_fixed_time('2027-01-15T10:00:00Z')
+    inventory = [dict(product=13,unit=13,gap=0,blocks=[
+        ['2027-02-01T07:00:00+00:00','2027-02-01T19:00:00+00:00']
+    ])]
+    page.route('**/rk2_calendar',lambda r:r.fulfill(json=inventory))
+    page.click('#cards [data-book="13"]')
+    page.wait_for_selector('.rowInfo')
+    assert page.is_enabled('#continue')
+    page.fill('#startDate','2027-02-01')
+    assert not page.is_enabled('#continue')
+    page.click('button[data-view="0"]')
+    assert page.locator('.picked .reserved').count()==12
+    page.select_option('#startTime',label='21:00')
+    assert page.is_enabled('#continue')
+    page.fill('#startDate','2027-01-31')
+    assert page.is_enabled('#continue')
+    page.select_option('#startTime',label='22:00')
+    assert not page.is_enabled('#continue')
+    print('Interval checks complete')
