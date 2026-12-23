@@ -6,7 +6,7 @@ import {
   watchCards,
   unwatchCards,
   closePanel,
-} from './motion.js'
+} from './motion.js?v=compact7'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
 import { slides, cutout } from './studio.js'
@@ -17,36 +17,6 @@ const action = (v) =>
   v.day
     ? `<button class="btn gold" data-book="${v.id}">Varaa ${icon('arrow')}</button>`
     : `<a class="btn gold" href="https://wa.me/358405514877?text=${encodeURIComponent('Hei! Haluaisin kysyä lisää aiheesta ' + v.name.toLowerCase() + '.')}">Kysy lisää ${icon('up')}</a>`
-function updateOverview(v, index, step) {
-  const section = $('#sprinter')
-  const stage = $('.showroom')
-  section.setAttribute('aria-label', v.name)
-  $('.showroom .eyebrow').textContent = v.name + ' · ' + v.half + ' € / 12 h'
-  $('.showroom h2').textContent = v.model
-  $('.drawing').innerHTML = cutout(index, v).replaceAll('outline' + index, 'overview' + index)
-  const spec = key => v.specs.find(([k]) => k === key)?.[2]
-  const rows = v.group === 3 ? [
-    ['Istumapaikat', spec('people'), v.description],
-    ['Polttoaine', spec('fuel'), 'Tarkista polttoainemerkintä ennen tankkausta.'],
-    ['Ajokortti', spec('license'), 'Vuorokausihinta on ' + v.day + ' €.'],
-  ] : [
-    ['Kuormatila', spec('box').split(' × ')[0] + ' m', 'Sisämitat (p × l × k): ' + spec('box') + '.'],
-    ['Kantavuus', spec('weight'), v.description],
-    v.group === 4
-      ? ['Vuorokausihinta', v.day + ' €', 'Tarkista vetoauton sallittu vetomassa ja ajokortin riittävyys.']
-      : ['Ohjaamo', spec('people'), 'Tarvitset ' + v.lic + '-kortin.' + (spec('gear') ? ' Vaihteisto: ' + spec('gear') + '.' : '')],
-  ]
-  $$('.features article').forEach((article, i) => {
-    const [label, value, note] = rows[i]
-    article.querySelector('small').textContent = '0' + (i + 1) + ' / ' + label
-    article.querySelector('h3').textContent = value
-    article.querySelector('p').textContent = note
-  })
-  $('.measure span').textContent = rows[stage.dataset.phase || 0][1]
-  $('.features [data-book]').dataset.book = v.id
-  section.hidden = false
-  if (step) play($('.focusGrid'), [{ opacity: 0.35 }, { opacity: 1 }], 480)
-}
 function initShowcase() {
   const motion = matchMedia('(prefers-reduced-motion:no-preference)')
   const hero = $('.hero')
@@ -55,8 +25,8 @@ function initShowcase() {
     clearTimeout(timer)
     if (paused || document.hidden) return
     timer = setTimeout(() => {
-      if ($('dialog[open], #links.open') || $('#sprinter').getBoundingClientRect().bottom <= 0 ||
-          $('#direct:active, #featured button:active, .features button:active')) schedule()
+      if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
+          $('#direct:active, #featured button:active')) schedule()
       else showcase(1)
     }, 5000)
   }
@@ -87,7 +57,6 @@ function initShowcase() {
     $('#direct').dataset.book = v.id
     $('#featured').innerHTML =
       `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
-    updateOverview(v, slide, step)
     instruments(step)
     schedule()
   }
@@ -100,7 +69,6 @@ function initShowcase() {
   $('#prev').onclick = () => manual(-1)
   $('#next').onclick = () => manual(1)
   swipe(hero, manual)
-  swipe($('#sprinter'), manual)
   hero.onpointermove = (e) => {
     if (motion.matches && e.pointerType === 'mouse')
       $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')

@@ -120,9 +120,6 @@ const observer = new IntersectionObserver(
           { opacity: 1, translate: '0 0' },
         ], 760, innerWidth < 760 ? 0 : Number(el.style.getPropertyValue('--i')) * 40,
         'cubic-bezier(.25,.55,.35,1)')
-      } else if (el.matches('.features article')) {
-        reveal(el.querySelector('h3'))
-        rise(el.querySelector('p'), 130)
       } else if (el.matches('.steps article')) rise(el, [...el.parentElement.children].indexOf(el) * 110)
       else play(el, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], 840)
     }
@@ -156,44 +153,23 @@ export function closePanel(el, right = false) {
   }
 }
 export function initMotion() {
-  $$('main h2,footer h2,.steps article,.pair>img,.archive,.features article').forEach((el) =>
+  $$('main h2,footer h2,.steps article,.pair>img,.archive').forEach((el) =>
     observer.observe(el),
   )
   const hero = $('.hero'),
     stripe = $('.stripes'),
-    focus = $('#sprinter'),
-    stage = $('.showroom')
-  const articles = $$('.features article'),
     photo = $('.archive img')
-  let last = -1,
-    queued = false
+  let queued = false
   function frame() {
     queued = false
     if (!preference.matches) return
     const y = scrollY,
       height = innerHeight
-    const bounds = focus.getBoundingClientRect()
     const image = photo.parentNode.getBoundingClientRect()
     if (y < hero.offsetHeight) {
       stripe.style.translate = -0.095 * y + 'px 0'
       $('.wall').style.transform = 'translateY(' + y * 0.12 + 'px)'
       $('.studio').style.translate = '0 ' + y * 0.055 + 'px'
-    }
-    if (bounds.bottom > 0 && bounds.top < height) {
-      const progress = Math.min(1, Math.max(0, (height - bounds.top) / (bounds.height + height)))
-      const narrow = innerWidth <= 740
-      const trigger = narrow
-        ? Math.max(stage.getBoundingClientRect().bottom + 55, height * 0.55)
-        : height * 0.52
-      const index = articles.reduce((n, a, i) => (a.getBoundingClientRect().top < trigger ? i : n), 0)
-      stage.style.setProperty('--shift', (progress - 0.5) * 12 + '%')
-      if (index !== last) {
-        last = index
-        stage.dataset.phase = index
-        $('.measure span').textContent = articles[index].querySelector('h3').textContent
-        articles.forEach((a, i) => a.classList.toggle('current', i === index))
-        play($('.measure'), [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], 830)
-      }
     }
     if (image.top < height && image.bottom > 0 && !photo.classList.contains('portrait')) {
       photo.style.transform =
