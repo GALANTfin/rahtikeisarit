@@ -1,0 +1,1392 @@
+#booking,
+#picker {
+  color-scheme: dark;
+  --panel: #1a1c20;
+  --tile: #24272b;
+  --stroke: #383c42;
+  --dim: #b3b7be;
+  --gold: #ffc21c;
+  color: #f7f7f5;
+  background: #101113;
+  font-variant-numeric: tabular-nums;
+}
+#booking {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  overflow: hidden;
+  --gutter: max(4vw, (100vw - 1720px)/2);
+  --col: clamp(245px, 21vw, 320px);
+}
+#booking[open] {
+  display: flex;
+  flex-direction: column;
+}
+:is(#booking, #picker) * {
+  min-width: 0;
+}
+:is(#booking, #picker) p,
+:is(#booking, #picker) small {
+  color: var(--dim);
+}
+:is(#booking, #picker) .round {
+  background: var(--panel);
+  border-color: var(--stroke);
+  width: 42px;
+  height: 42px;
+  color: inherit;
+}
+.bookBar,
+.shortDate,
+.toolbar,
+.navigation,
+.seg,
+.legend,
+.legend span,
+.ruler,
+.vehicleRow,
+.rowInfo,
+.total,
+.check,
+.pickerTop,
+.monthNav,
+.rowTop,
+.dock,
+.dockLine,
+.lift,
+.bottom {
+  display: flex;
+  align-items: center;
+}
+.bookBar {
+  flex: none;
+  padding: calc(14px + env(safe-area-inset-top)) var(--gutter) 14px;
+  gap: 18px;
+  border-bottom: 1px solid var(--stroke);
+}
+.bookBar img {
+  width: 48px;
+}
+.bookBar h2 {
+  padding: 0;
+  font-size: 32px;
+}
+.bookBar b {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.bookBar span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 14px;
+}
+.bookBar .close {
+  margin: 0;
+  position: static;
+}
+.bookBody {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--gutter) 32px;
+  scroll-padding-block: 15px;
+}
+.notice,
+.legend,
+.empty {
+  color: var(--dim);
+  font-size: 13px;
+}
+.notice {
+  margin: 17px 0;
+}
+.notice a {
+  color: var(--gold);
+  margin-left: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#feedback:not(:empty),
+#booking .warning {
+  padding: 8px 12px;
+  color: #ffe4a0;
+  background: #372d1c;
+  font-size: 14px;
+  border-radius: 4px;
+  margin: 6px 0;
+}
+#feedback button {
+  display: inline-flex;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: start;
+}
+.withSummary {
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 26vw, 420px);
+}
+.searchForm,
+.summary,
+.review,
+.shortDate,
+.timeline,
+#picker {
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 10px;
+}
+.searchForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  gap: 16px;
+  align-items: end;
+  padding: 18px;
+}
+.when {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+.when legend {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0;
+  margin-bottom: 6px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.63fr) minmax(0, 1fr);
+  gap: 9px;
+}
+.fields button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--tile);
+  border: 1px solid #44494f;
+  border-radius: 6px;
+  height: 50px;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+.fields .icon,
+.shortDate > .icon {
+  color: var(--gold);
+  width: 18px;
+}
+.fields sup {
+  margin-left: -7px;
+}
+#search {
+  min-height: 50px;
+  font-size: 15px;
+  white-space: nowrap;
+  padding-inline: 20px;
+}
+.shortDate {
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 18px;
+}
+.shortDate small {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0.02em;
+  margin-top: 3px;
+}
+.shortDate button,
+#showAll {
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--gold);
+  min-height: 42px;
+  white-space: nowrap;
+  flex: none;
+}
+.shortDate button svg {
+  width: 15px;
+}
+.toolbar {
+  gap: 12px;
+  margin: 22px 0 0;
+  flex-wrap: wrap;
+}
+.cat,
+.seg,
+#today {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 6px;
+}
+.cat {
+  width: 175px;
+}
+.cat svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 12px;
+  pointer-events: none;
+  width: 17px;
+}
+.cat svg:last-child {
+  right: 10px;
+  left: auto;
+}
+#category {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  width: 100%;
+  height: 42px;
+  padding: 0 31px 0 38px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  border-radius: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+#category option {
+  background: var(--tile);
+}
+.seg {
+  padding: 4px;
+}
+.seg button {
+  height: 34px;
+  padding: 0 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dim);
+}
+.seg [aria-pressed='true'] {
+  background: var(--gold);
+  color: #141414;
+}
+.navigation {
+  margin-left: auto;
+  gap: 10px;
+  font-size: 14px;
+  text-transform: capitalize;
+  touch-action: pan-y;
+}
+.navigation b {
+  text-align: center;
+  min-width: 118px;
+}
+#today {
+  padding-inline: 13px;
+  height: 42px;
+  font-size: 13px;
+}
+.legend {
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+  min-height: 24px;
+}
+.legend span {
+  gap: 5px;
+  font-size: 12px;
+}
+.freeDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a4a9af;
+}
+.legend svg,
+.slot svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.6;
+}
+.legend span:nth-child(2) svg {
+  color: #ff8587;
+}
+.legend span:nth-child(3) svg {
+  color: var(--gold);
+}
+#showAll {
+  min-height: 30px;
+}
+.timeline {
+  overflow: auto;
+  max-height: 68dvh;
+  scrollbar-width: thin;
+  scrollbar-color: #555a61 transparent;
+  isolation: isolate;
+}
+.ruler,
+.vehicleRow {
+  min-width: calc(var(--col) + var(--cells) * var(--cell)) !important;
+  align-items: stretch;
+}
+.ruler {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--tile);
+  text-align: center;
+  font-size: 14px;
+}
+.ruler > b,
+.rowInfo {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: 0 0 var(--col);
+  text-align: left;
+  padding: 12px 14px;
+}
+.ruler > b {
+  background: var(--tile);
+  align-content: center;
+}
+.ruler span {
+  color: var(--dim);
+  margin-left: 5px;
+}
+.slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(var(--cell), 1fr));
+}
+.tick {
+  padding: 10px 0;
+  font-size: 12px;
+  text-align: center;
+  text-transform: capitalize;
+  color: var(--dim);
+  align-content: center;
+  border-left: 1px solid var(--stroke);
+}
+.tick b {
+  display: block;
+  font-size: 15px;
+  color: #fff;
+}
+.tick.now {
+  box-shadow: inset 0 0 0 1px #ffc21c9c;
+  color: var(--gold);
+}
+.rowInfo {
+  background: var(--panel);
+  gap: 13px;
+  border-bottom: 1px solid var(--stroke);
+}
+.picked .rowInfo {
+  background: #302b20;
+  box-shadow: inset 3px 0 var(--gold);
+}
+.rowInfo img {
+  width: 32%;
+  height: 66px;
+  border-radius: 5px;
+  flex: none;
+}
+.rowInfo b {
+  font-size: 15px;
+}
+.rowInfo small {
+  display: block;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.slot {
+  background: #202327;
+  position: relative;
+  border-left: 1px solid var(--stroke);
+  border-bottom: 1px solid var(--stroke);
+  font-weight: 600;
+}
+.slot:disabled {
+  opacity: 1;
+  color: #777b84;
+  background: #151619;
+}
+.slot.reserved {
+  background: #4b292c;
+  color: #ff9698;
+}
+.slot span {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+}
+.slot span i {
+  position: absolute;
+  background: #eb787b;
+  height: 100%;
+}
+.slot span .elapsed {
+  background: #646971;
+}
+.slot.chosen {
+  background: var(--gold);
+  color: var(--ink);
+}
+.slot .freeDot {
+  opacity: 0.64;
+  width: 5px;
+  height: 5px;
+}
+.slot:focus-visible {
+  outline-offset: -3px;
+}
+.empty {
+  padding: 32px;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 12px;
+  max-height: calc(100dvh - 112px);
+  overflow: hidden;
+}
+.sumScroll {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.sumScroll > img {
+  width: 100%;
+  height: clamp(164px, 16vw, 270px);
+}
+.sumText,
+.bottom {
+  padding: 20px;
+}
+.sumText {
+  padding-bottom: 0;
+}
+.sumText h3 {
+  margin: 4px 0 14px;
+}
+.sumText h4 {
+  margin: 15px 0 5px;
+}
+.sumText .specs {
+  font-size: 13px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sumText svg {
+  width: 17px;
+  color: var(--gold);
+}
+.sumText p,
+.sumText .line {
+  font-size: 13px;
+}
+.sumText p {
+  margin: 10px 0 16px;
+}
+.sumText .line {
+  border-color: var(--stroke);
+  padding: 10px 0;
+}
+.bottom {
+  background: #212326;
+  border-top: 1px solid var(--stroke);
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.bottom .warning {
+  width: 100%;
+  order: 3;
+}
+.total {
+  gap: 12px;
+  font-size: 14px;
+  justify-content: space-between;
+  flex: auto;
+}
+.total b {
+  font-size: 21px;
+}
+#continue {
+  min-height: 48px;
+  flex: auto;
+}
+.verify {
+  max-width: 1120px;
+  margin: 20px auto;
+  grid-template-columns: minmax(0, 1fr) min(37%, 420px);
+}
+.review {
+  padding: clamp(24px, 4vw, 48px);
+}
+.review h2 {
+  margin-bottom: 26px;
+}
+.review h3,
+.review .btn,
+.review .check {
+  margin-top: 22px;
+}
+.review p {
+  margin: 12px 0 20px;
+}
+.review .link {
+  margin: 0 0 16px;
+  color: var(--gold);
+}
+.check {
+  cursor: pointer;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 40px;
+}
+.sumText .check {
+  font-size: 13px;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--gold);
+  flex: none;
+  margin: 0;
+}
+#picker {
+  width: min(440px, 96%);
+  padding: 20px;
+  max-height: 95dvh;
+}
+#picker::backdrop {
+  background: #050608c9;
+}
+.pickerTop,
+.monthNav {
+  justify-content: space-between;
+}
+.monthNav {
+  margin: 15px 0;
+  text-transform: capitalize;
+}
+.pickerTop h2 {
+  font-size: 30px;
+}
+#picker p {
+  margin: 16px 0;
+}
+.times,
+.days {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.days span {
+  text-align: center;
+  color: var(--dim);
+  padding-bottom: 8px;
+}
+#picker [data-value] {
+  font-size: 16px;
+  border-radius: 5px;
+  min-height: 44px;
+  background: var(--tile);
+  font-weight: 600;
+}
+#picker [data-value]:disabled {
+  opacity: 0.4;
+  background: transparent;
+}
+#picker [aria-current='date'] {
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+#picker [aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+@media (hover: hover) {
+  :is(#booking, #picker) .round:hover,
+  .fields button:hover,
+  .slot:enabled:not(.chosen):hover,
+  #picker [data-value]:enabled:hover,
+  .rowInfo:hover,
+  .cat:hover,
+  #today:hover {
+    box-shadow: inset 0 0 0 1px var(--gold);
+    background: #453c23;
+    color: white;
+  }
+}
+@media (min-width: 901px) and (max-width: 1300px) {
+  #booking {
+    --gutter: 2.2vw;
+  }
+  .withSummary .searchForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 14px;
+    gap: 10px;
+  }
+  .withSummary #search {
+    grid-column: 1/-1;
+  }
+  .fields button {
+    gap: 5px;
+  }
+  .withSummary .navigation {
+    flex: 1 0 100%;
+    justify-content: space-between;
+  }
+  .withSummary .seg {
+    margin-left: auto;
+  }
+  .rowInfo {
+    gap: 9px;
+  }
+}
+@media (max-width: 900px), (max-width: 960px) and (max-height: 500px) {
+  #booking {
+    --gutter: max(4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    --col: 0px;
+  }
+  .bookBar {
+    gap: 10px;
+    padding-block: calc(6px + env(safe-area-inset-top)) 6px;
+  }
+  .bookBar img {
+    width: 35px;
+  }
+  .bookBar h2 {
+    font-size: 25px;
+  }
+  .bookBar b {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+  .bookBar span {
+    display: none;
+  }
+  .bookBar .close {
+    margin-left: auto;
+  }
+  .bookBody {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+  .notice {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    gap: 4px;
+    margin: 9px 0 10px;
+  }
+  .notice a {
+    margin: 0;
+    white-space: nowrap;
+  }
+  .searchForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 14px;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .when legend {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .fields button {
+    justify-content: flex-start;
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  #search {
+    grid-column: 1/-1;
+    min-height: 45px;
+    margin-top: 3px;
+  }
+  .shortDate {
+    padding: 6px 10px;
+    font-size: 13px;
+    gap: 9px;
+  }
+  .shortDate button {
+    font-size: 13px;
+  }
+  .toolbar {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    gap: 6px 9px;
+  }
+  .cat {
+    width: auto;
+  }
+  .cat svg {
+    left: 9px;
+  }
+  .cat svg:last-child {
+    right: 7px;
+  }
+  #category {
+    padding: 0 25px 0 31px;
+    font-size: 16px;
+    height: 40px;
+  }
+  .seg {
+    padding: 3px;
+  }
+  .seg button {
+    flex: auto;
+    font-size: 12px;
+    padding: 0 4px;
+    line-height: 1;
+  }
+  .navigation {
+    width: 100%;
+    grid-column: 1/-1;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .navigation b {
+    flex: auto;
+    font-size: 15px;
+  }
+  #booking .navigation .round {
+    width: 38px;
+    height: 38px;
+  }
+  #today {
+    height: 38px;
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .legend {
+    margin: 6px 0 9px;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 18px;
+  }
+  .legend span {
+    font-size: 11px;
+    gap: 3px;
+  }
+  #showAll {
+    margin-left: 0;
+    font-size: 12px;
+  }
+  .timeline {
+    background: none;
+    border: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .dateRail,
+  .strip {
+    overflow: auto;
+    scrollbar-width: none;
+    position: relative;
+  }
+  .dateRail {
+    gap: 4px;
+    padding-block: 3px 9px;
+    scroll-padding: 4px;
+  }
+  .dateRail button {
+    background: var(--tile);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .tick {
+    border: 0;
+    padding: 6px 0;
+    font-size: 11px;
+  }
+  .tick.now {
+    border-radius: inherit;
+  }
+  .tick b {
+    font-size: 16px;
+  }
+  .dateRail .active {
+    background: var(--gold);
+  }
+  .dateRail .active * {
+    color: #131417;
+  }
+  .vehicleRow {
+    min-width: 0 !important;
+    display: block;
+    background: var(--panel);
+    margin-bottom: 10px;
+    border: 1px solid var(--stroke);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .vehicleRow.picked {
+    border-color: #b18b2d;
+  }
+  .rowInfo,
+  .picked .rowInfo {
+    position: static;
+    padding: 0;
+    gap: 10px;
+    flex: 1;
+    background: none;
+    box-shadow: none;
+    border: 0;
+  }
+  .rowTop {
+    padding: 10px;
+    gap: 9px;
+  }
+  .rowInfo svg {
+    margin-left: auto;
+    width: 16px;
+    transition: transform 0.28s;
+  }
+  .rowInfo[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .rowInfo img {
+    width: 32%;
+    height: 70px;
+  }
+  .rowInfo small {
+    font-size: 11px;
+  }
+  .rowInfo b {
+    font-size: 14px;
+  }
+  .chooseVehicle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 42px !important;
+    min-height: 42px;
+  }
+  .chooseVehicle:disabled {
+    color: #ff9698;
+  }
+  .unavailable {
+    font-size: 12px;
+    padding: 0 10px 10px;
+  }
+  .strip {
+    padding: 0 6px 6px;
+  }
+  .strip .slots {
+    gap: 3px;
+  }
+  .strip .tick {
+    font-size: 11px;
+    padding: 3px;
+    white-space: nowrap;
+  }
+  .strip .tick b {
+    display: inline;
+    font-size: 11px;
+    margin-left: 3px;
+  }
+  .strip .slot {
+    min-height: 40px;
+    border-radius: 4px;
+    border: 0;
+    overflow: hidden;
+  }
+  .strip .slot:enabled:not(.chosen) {
+    background: #303439;
+  }
+  .dock,
+  .sheet {
+    flex: none;
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    background: #202226;
+    border: 1px solid #46494d;
+    border-bottom: none;
+    box-shadow: 0 -4px 18px #0003;
+  }
+  .dock {
+    position: relative;
+    gap: 12px;
+    padding: 19px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  }
+  .lift {
+    touch-action: none;
+  }
+  .lift:before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: calc(50% - 19px);
+    width: 38px;
+    height: 4px;
+    border-radius: 5px;
+    background: #888b90;
+  }
+  #expand {
+    flex: 1;
+    text-align: left;
+    gap: 10px;
+    min-height: 56px;
+  }
+  #expand:after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 17px;
+  }
+  #expand img {
+    width: 58px;
+    height: 52px;
+    border-radius: 5px;
+    flex: none;
+  }
+  #expand > span {
+    flex: 1;
+  }
+  .dockLine {
+    justify-content: space-between;
+    gap: 4px;
+    flex-wrap: wrap;
+    line-height: 1.15;
+  }
+  .dockLine b {
+    color: var(--gold);
+    font-size: 15px;
+  }
+  .dockLine strong {
+    font-size: 14px;
+  }
+  .dockPeriod {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    line-height: 1.35;
+    color: #ced0d4;
+  }
+  #booking .dock #continue {
+    padding-inline: 14px;
+    gap: 6px;
+    flex: none;
+    font-size: 14px;
+  }
+  .dock #continue svg {
+    width: 17px;
+  }
+  .sheetOpen .bookBody {
+    display: none;
+  }
+  .summary.sheet {
+    max-height: none;
+    flex: 1;
+    position: static;
+    min-height: 0;
+  }
+  #collapse {
+    position: relative;
+    justify-content: space-between;
+    padding: 18px var(--gutter) 9px;
+    font-weight: 600;
+  }
+  .sheet .sumScroll {
+    background: var(--panel);
+  }
+  .sheet .sumScroll > img {
+    height: clamp(145px, 26dvh, 250px);
+  }
+  .bottom {
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+  }
+  .total {
+    font-size: 13px;
+    justify-content: flex-start;
+  }
+  .total b {
+    font-size: 19px;
+  }
+  .layout.withSummary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .verify {
+    margin: 10px auto;
+    gap: 12px;
+  }
+  .verify .summary {
+    position: static;
+    max-height: none;
+    grid-row: 1;
+  }
+  .verify .sumScroll {
+    overflow: visible;
+  }
+  .verify .sumScroll > img {
+    height: 170px;
+  }
+  .review {
+    padding: 18px;
+  }
+  .review .btn {
+    width: 100%;
+    padding: 0 10px;
+  }
+  #picker {
+    padding: 15px;
+  }
+}
+@media (max-width: 650px) {
+  .searchForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields button {
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 380px) {
+  .bookBar img {
+    display: none;
+  }
+  .notice {
+    font-size: 10px;
+  }
+  .fields button {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  #category {
+    padding-inline: 9px 22px;
+  }
+  .cat svg:first-child {
+    display: none;
+  }
+  .seg button {
+    font-size: 11px;
+  }
+  .legend span {
+    font-size: 10px;
+  }
+  .rowInfo {
+    gap: 7px;
+  }
+  .rowInfo img {
+    height: 64px;
+  }
+  .rowInfo small {
+    font-size: 10px;
+  }
+  #expand img {
+    width: 42px;
+    height: 46px;
+  }
+  #expand,
+  .dock {
+    gap: 7px;
+  }
+  .dockLine b,
+  .dockLine strong {
+    font-size: 13px;
+  }
+  .dockPeriod {
+    font-size: 11px;
+  }
+  .dock #continue svg {
+    display: none;
+  }
+  #booking .dock #continue {
+    padding-inline: 11px;
+  }
+}
+@media (max-height: 500px) {
+  .bookBar {
+    padding-block: 3px;
+  }
+  #booking .bookBar img {
+    display: none;
+  }
+  #booking .bookBar h2 {
+    font-size: 23px;
+  }
+  #booking .summary:not(.sheet) {
+    position: static;
+    max-height: none;
+  }
+  .dock {
+    padding-block: 14px calc(5px + env(safe-area-inset-bottom));
+  }
+  #expand {
+    min-height: 46px;
+  }
+}
+@media (min-width: 650px) and (max-width: 960px) and (max-height: 500px) {
+  #booking {
+    --gutter: max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .selector {
+    display: grid;
+    grid-template-columns: minmax(265px, 41%) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+  .selector > * {
+    grid-column: 1;
+  }
+  .selector .timeline {
+    grid-column: 2;
+    grid-row: 1/6;
+  }
+  .searchForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields button {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .toolbar {
+    margin-top: 7px;
+  }
+  .seg button {
+    font-size: 11px;
+  }
+  .cat svg:first-child {
+    display: none;
+  }
+  #category {
+    padding-left: 9px;
+  }
+  .legend span {
+    font-size: 10px;
+  }
+  .rowInfo img {
+    width: 85px;
+    height: 53px;
+  }
+  .rowTop {
+    padding: 7px;
+  }
+  .rowInfo small {
+    margin-top: 0;
+  }
+  .strip .slot {
+    min-height: 37px;
+  }
+  .shortDate button {
+    font-size: 12px;
+  }
+  .notice {
+    margin: 5px 0;
+  }
+  #booking .dateRail {
+    padding-top: 0;
+  }
+  .dateRail .tick {
+    padding: 2px 0;
+  }
+  .navigation b {
+    font-size: 14px;
+  }
+  #today {
+    padding-inline: 9px;
+  }
+  .sheet .sumScroll > img {
+    width: 38%;
+    height: 100%;
+    position: sticky;
+    top: 0;
+    float: left;
+  }
+  .sheet .sumText {
+    margin-left: 38%;
+  }
+}
+@media (min-width: 520px) and (max-width: 649px) and (max-height: 500px) {
+  #booking {
+    --gutter: 10px;
+  }
+  .selector:has(.shortDate) {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 0 10px;
+    align-items: start;
+  }
+  .selector:has(.shortDate) > * {
+    grid-column: 1;
+  }
+  .selector:has(.shortDate) .timeline {
+    grid-column: 2;
+    grid-row: 1/5;
+  }
+  .shortDate {
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .shortDate > svg,
+  .shortDate button svg,
+  .cat > svg:first-child {
+    display: none;
+  }
+  .shortDate button {
+    font-size: 11px;
+  }
+  .notice {
+    margin: 5px 0;
+  }
+  #category {
+    padding-left: 6px;
+  }
+  .toolbar {
+    margin-top: 7px;
+  }
+  .seg button {
+    font-size: 10px;
+    padding: 0 2px;
+  }
+  .navigation {
+    gap: 4px;
+  }
+  .navigation b {
+    font-size: 13px;
+  }
+  #today {
+    padding-inline: 6px;
+  }
+  .legend {
+    gap: 6px;
+  }
+  .rowInfo img {
+    height: 56px;
+  }
+  .rowInfo small {
+    font-size: 10px;
+    margin: 0;
+  }
+  .rowTop {
+    padding: 6px;
+  }
+  .strip .slot {
+    min-height: 36px;
+  }
+  .dateRail .tick {
+    padding: 2px;
+  }
+}
+@media (max-width: 360px) and (max-height: 690px) {
+  .notice {
+    margin: 6px 0;
+  }
+  .rowTop {
+    padding: 7px;
+  }
+  .rowInfo small {
+    margin-top: 1px;
+  }
+  .toolbar {
+    margin-top: 8px;
+  }
+  .dateRail .tick {
+    padding: 4px 0;
+  }
+  .legend {
+    margin: 5px 0;
+  }
+}
+#booking .summary.leaving {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(100% - 60px);
+  pointer-events: none;
+  z-index: 5;
+}
+#picker button:focus-visible,
+#booking button:focus-visible {
+  outline-offset: -3px;
+}
+#picker .pickerTop {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 1;
+}
+#picker button {
+  transition:
+    background 0.18s,
+    scale 0.2s;
+}
+#picker button:enabled:active {
+  scale: 0.93;
+}
+@media (max-width: 900px), (max-width: 960px) and (max-height: 500px) {
+  .verify.complete .summary {
+    grid-row: auto;
+  }
+  .verify .sumText .specs,
+  .verify .sumText > p:first-of-type {
+    display: none;
+  }
+  .verify .sumText h3 {
+    margin: 4px 0 12px;
+  }
+  .verify .sumText {
+    padding: 14px 16px 0;
+  }
+  .verify .line {
+    padding-block: 7px;
+  }
+  .verify .bottom {
+    padding-block: 10px;
+  }
+  .verify.complete .success {
+    margin-top: 0;
+  }
+  .verify .sumText > p {
+    font-size: 12px;
+  }
+  .verify .sumScroll > img {
+    height: clamp(120px, 19dvh, 180px);
+  }
+}
+@media (max-width: 420px), (max-height: 500px) and (max-width: 960px) {
+  .toolbar.filtered {
+    grid-template-columns: 1fr;
+  }
+  .toolbar.filtered .seg {
+    grid-row: 2;
+  }
+  .toolbar.filtered .cat {
+    grid-row: 1;
+  }
+}
+@media (min-width: 901px) and (max-width: 960px) and (max-height: 500px) {
+  .withSummary .searchForm {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+  }
+  .withSummary .navigation {
+    flex: initial;
+  }
+  .withSummary .seg {
+    margin-left: 0;
+  }
+}
