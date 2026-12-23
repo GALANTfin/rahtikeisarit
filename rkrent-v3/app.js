@@ -9,7 +9,7 @@ import {
 } from './motion.js?v=compact7'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js?v=fleet13'
+import { slides, cutout } from './studio.js?v=cutouts14'
 import { book } from './booking.js'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`
@@ -57,6 +57,7 @@ function initShowcase() {
     $('#num').textContent = String(slide + 1).padStart(2, '0')
     $('.track').style.setProperty('--pos', slide)
     $('#direct').dataset.book = v.id
+    $('#featured').dataset.group = v.group
     $('#featured').innerHTML =
       `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
     instruments(step)
