@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RK Rent – Ajoneuvojen vuokraus | Nokia, Pirkanmaa</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#111214" />
+    <link rel="icon" href="img/logo.png" />
+    <link rel="preload" as="font" href="fonts/barlow-condensed-800.woff2" crossorigin />
+    <link rel="preload" as="image" href="img/ktr9.webp" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="booking.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body id="etusivu">
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#etusivu"
+          ><img width="80" height="70" src="img/logo.png" alt="RK Rent – etusivu"
+        /></a>
+        <nav id="links">
+          <a href="#etusivu" class="active">Etusivu</a><a href="#kalusto">Kalusto</a
+          ><button data-book="0">Varauskalenteri</button><a href="#info">Vuokrausinfo</a
+          ><a href="#yhteys">Yhteystiedot</a>
+        </nav>
+        <a class="phone" href="tel:+358405514877"><i data-i="phone"></i>040 5514 877</a>
+        <button class="btn gold" data-book="0">Varaa nyt <i data-i="up"></i></button>
+        <button id="menu" aria-label="Valikko" aria-controls="links" aria-expanded="false">
+          <i data-i="menu"></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-label="Kalustoesittely">
+        <div class="scene">
+          <div class="wall"></div>
+          <div class="stripes"></div>
+          <div class="floor"></div>
+          <div class="wrap stage">
+            <div class="intro">
+              <div class="label"><i data-i="pin"></i> Nokia, Pirkanmaa</div>
+              <h1>Vuokraa<br /><em>paikalliselta.</em></h1>
+              <p>Paketti- ja kuorma-autot, henkilöautot sekä peräkärryt Nokian Kolmenkulmasta.</p>
+              <div class="actions">
+                <button id="direct" class="btn gold"><i data-i="calendar"></i> Varaa ajoneuvo</button
+                ><a class="btn outline" href="#kalusto">Tutustu kalustoon <i data-i="down"></i></a>
+              </div>
+            </div>
+            <div class="studio">
+              <div class="shadow"></div>
+              <div id="car"></div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap under">
+          <div class="controls">
+            <button aria-label="Edellinen ajoneuvo" class="round" id="prev"><i data-i="left"></i></button
+            ><button aria-label="Seuraava ajoneuvo" class="round" id="next"><i data-i="arrow"></i></button
+            ><b id="num">01</b>
+            <div class="track"></div>
+            <span>06</span>
+          </div>
+          <div id="featured" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="kalusto" class="wrap pad">
+        <div class="sectionhead">
+          <div>
+            <div class="eyebrow">Kalusto</div>
+            <h2>Vuokrakalusto</h2>
+          </div>
+          <button class="compare btn outline"><i data-i="compare"></i>Vertaa ajoneuvoja</button>
+        </div>
+        <div id="filters" class="filters"></div>
+        <div id="cards"></div>
+      </section>
+      <section id="info" class="dark pad">
+        <div class="wrap">
+          <div class="eyebrow">Vuokrausinfo</div>
+          <h2>Näin vuokraat</h2>
+          <div class="steps">
+            <article>
+              <b>01</b>
+              <h3>Valitse kalusto</h3>
+              <p>
+                Mittaa suurin kuljetettava tavara. Vertaa kuormatilan mittoja ja kantavuutta sekä tarkista
+                ajokorttiluokka.
+              </p>
+              <button class="link" data-compare>Vertaa ajoneuvoja <i data-i="arrow"></i></button>
+            </article>
+            <article>
+              <b>02</b>
+              <h3>Tarkista ajankohta</h3>
+              <p>
+                Kokeile kalenteria testivarauksella. Tee oikea varaus puhelimitse, WhatsAppilla tai
+                sähköpostitse. Saat kirjallisen vahvistuksen.
+              </p>
+              <button class="link" data-book="0">Varauskalenteri <i data-i="arrow"></i></button>
+            </article>
+            <article>
+              <b>03</b>
+              <h3>Nouda Nokialta</h3>
+              <p>
+                Ota mukaan ajokortti ja henkilöllisyystodistus. Oman autosi voit jättää aidatulle,
+                kameravalvotulle pihalle vuokrauksen ajaksi.
+              </p>
+              <a class="link" href="#yhteys">Katso yhteystiedot <i data-i="arrow"></i></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap pad pair" id="tarvikkeet">
+        <img loading="lazy" src="img/galleriaan.webp" alt="Pinottavat muuttolaatikot ja nokkakärryt" />
+        <div>
+          <div class="eyebrow">Muuttoapu</div>
+          <h2>Muuttotarvikkeet</h2>
+          <p>Vuokraa tarvikkeet erikseen tai pyydä ne mukaan auton varauksen yhteydessä.</p>
+          <button data-detail="14">10 muuttolaatikkoa <b>5 € / vrk</b><i data-i="up"></i></button>
+          <button data-detail="15">Nokkakärryt <b>10 € / vrk</b><i data-i="up"></i></button>
+        </div>
+      </section>
+      <section class="dark pair company" id="palvelut">
+        <div>
+          <div class="eyebrow">Rahtikeisarit Oy</div>
+          <h2>Kuljetuspalvelut</h2>
+          <p>
+            RK Rent on osa nokialaista kuljetusyritystä Rahtikeisarit Oy:tä. Rahtikeisarit hoitaa kotien ja
+            yritysten muutot sekä paketti- ja kappaletavarakuljetukset Pirkanmaalla.
+          </p>
+          <p>
+            Tarvitsetko myös kuljettajan? Paketti- tai kuorma-auton saat ammattikuljettajan kanssa.
+            Kuljettajan hinta alkaa 35 eurosta tunnilta. Voit pyytää myös urakkatarjouksen.
+          </p>
+          <a class="btn gold" href="https://rahtikeisarit.fi/palvelut/"
+            >Tutustu Rahtikeisareihin <i data-i="up"></i
+          ></a>
+        </div>
+        <div class="archive">
+          <img loading="lazy" src="img/company.webp" alt="Rahtikeisareiden kuljetuskalustoa Nokialla" />
+          <div class="archiveNav">
+            <button class="round" aria-label="Edellinen kalustokuva"><i data-i="left"></i></button
+            ><span>01 / 13</span
+            ><button class="round" aria-label="Seuraava kalustokuva"><i data-i="arrow"></i></button>
+          </div>
+        </div>
+      </section>
+      <section id="ukk" class="wrap pad pair">
+        <div>
+          <div class="eyebrow">Vuokrausinfo</div>
+          <h2>Usein kysytyt<br />kysymykset</h2>
+          <button class="link" data-legal="terms">Vuokrausehdot <i data-i="up"></i></button>
+        </div>
+        <div>
+          <details open>
+            <summary>Minkä kokoinen auto muuttoon?</summary>
+            <p>
+              Yksiön tai kaksion muuttoon voi riittää B-kortilla ajettava pakettiauto. Pitkille tavaroille
+              sopii L, raskaille kalusteille nostimella varustettu XL. Isoon kuormaan kannattaa harkita
+              kuorma-autoa tai pakettiauton ja kärryn yhdistelmää.
+            </p>
+          </details>
+          <details>
+            <summary>Kuinka lyhyeksi aikaa voin vuokrata auton?</summary>
+            <p>
+              Lyhin vuokra-aika on 6 tuntia. Hinnastossa on 12 ja 24 tunnin hinnat. Kysy tarjous muille
+              ajoille suoraan vuokraamosta.
+            </p>
+          </details>
+          <details>
+            <summary>Sisältyvätkö kilometrit ja polttoaine hintaan?</summary>
+            <p>
+              Auton vuokraan sisältyy 300 km, jonka jälkeen lisäkilometrit maksavat 0,30 €/km. Polttoaine ei
+              sisälly hintaan. Saat ja palautat auton tankki täynnä.
+            </p>
+          </details>
+          <details>
+            <summary>Mikä on vakuutuksen omavastuu?</summary>
+            <p>
+              Autot ja peräkärryt ovat vakuutettuja. Omavastuu on autoissa 2 000 € ja peräkärryissä 500 €.
+              Auton omavastuun voi puolittaa alkaen 20 eurolla tai poistaa alkaen 40 eurolla.
+            </p>
+          </details>
+          <details>
+            <summary>Miten maksan ja mistä noudan auton?</summary>
+            <p>
+              Noutopaikka on Vasarakatu 8 D, Nokia. Noudettaessa voit maksaa kortilla tai MobilePaylla.
+              Yritykset voivat sopia laskutuksesta etukäteen. Tässä demossa ei veloiteta maksuja.
+            </p>
+          </details>
+          <details>
+            <summary>Voinko vuokrata auton kuljettajalla?</summary>
+            <p>Kyllä. Kysy tunti- tai urakkahintaa kuljetukselle. Kuljettajan tuntihinta on alkaen 35 €.</p>
+            <a class="link" href="#palvelut">Kuljetuspalvelut <i data-i="arrow"></i></a>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="dark" id="yhteys">
+      <div class="wrap">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Yhteystiedot</div>
+            <h2>Ota yhteyttä</h2>
+          </div>
+          <div>
+            <a href="tel:+358405514877">040 5514 877</a><a href="mailto:info@rkrent.fi">info@rkrent.fi</a
+            ><a class="link" href="https://wa.me/358405514877">WhatsApp <i data-i="up"></i></a>
+          </div>
+          <div>
+            Vasarakatu 8 D<br />37150 Nokia, Suomi<a
+              class="link"
+              href="https://www.google.com/maps/dir/?api=1&destination=Vasarakatu+8+D+37150+Nokia+Finland"
+              >Ajo-ohjeet <i data-i="up"></i
+            ></a>
+          </div>
+        </div>
+        <div class="end">
+          <img src="img/logo.png" width="56" alt="RK Rent" /><span>Rahtikeisarit Oy · Y-tunnus 2924316-1</span
+          ><button data-legal="privacy">Tietosuojaseloste</button
+          ><button data-legal="terms">Vuokrausehdot</button><a href="#etusivu">Takaisin ylös ↑</a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="detail" aria-label="Kaluston tiedot"></dialog>
+    <dialog id="comparison" aria-label="Kaluston vertailu"></dialog>
+    <dialog id="booking" aria-label="Varauskalenteri"></dialog>
+    <dialog id="legal" aria-labelledby="legalTitle">
+      <button class="close round" aria-label="Sulje"><i data-i="close"></i></button>
+      <div id="legalContent"></div>
+    </dialog>
+    <template id="terms"
+      ><h2 id="legalTitle">Vuokrausehdot</h2>
+      <p>
+        Vuokraajan tulee olla vähintään 18-vuotias. Henkilöllisyys tarkastetaan noudon yhteydessä. Ajoneuvon
+        kuljettajalla on oltava voimassa oleva, ajoneuvolle sopiva ajokortti. Tarkista perävaunua varten myös
+        yhdistelmän massat ja vetoauton vetokyky.
+      </p>
+      <p>
+        Autojen vuokra-aika on vähintään 6 tuntia. Varaukset vahvistetaan kirjallisesti. Maksu noudettaessa
+        tai varauksen yhteydessä. Kortti ja MobilePay käyvät, yrityksille laskutus sopimuksen mukaan.
+      </p>
+      <p>
+        Auton hintaan sisältyy 300 km. Lisäkilometrit 0,30 €/km. Polttoaine maksetaan erikseen. Auto
+        luovutetaan ja palautetaan täyteen tankattuna.
+      </p>
+      <p>
+        Vakuutuksen omavastuu on autoissa 2 000 €, peräkärryissä ja trailereissa 500 €. Auton omavastuun
+        puolitus alkaen 20 €, poisto alkaen 40 €.
+      </p>
+      <p>Demo ei muodosta vuokrasopimusta. Varmista lopulliset hinnat ja ehdot vuokraamolta.</p>
+      <a class="link" href="https://rkrent.fi/info/">RK Rentin vuokrausinfo ↗</a></template
+    >
+    <template id="privacy"
+      ><h2 id="legalTitle">Tietosuojaseloste</h2>
+      <p>
+        RK Rentin esittelysivulla ei pyydetä yhteystietoja. Kalenterissa näkyvät vain kalusto ja
+        varaustilanne. Älä syötä henkilötietoja demoon.
+      </p>
+      <p>
+        Supabase tallentaa testivarauksen tunnisteet, ajan, kaluston, lisävarustetoiveet ja hinnan. Aika
+        vapautuu 30 minuutissa. Yli vuorokauden vanhat testitiedot poistetaan seuraavan varauksen yhteydessä.
+        Testivarauksesta lähtee FormSubmitin kautta ilmoitus demon ylläpitäjälle.
+      </p>
+      <p>
+        Selain säilyttää varausluonnoksen ja peruutukseen tarvittavan tunnisteen välilehden istunnon ajan.
+        GitHub Pages ja muut tekniset palveluntarjoajat voivat käsitellä yhteyden teknisiä tietoja, kuten
+        IP-osoitetta.
+      </p>
+      <p>
+        Vuokrauspalvelua koskevat tiedustelut voi osoittaa Rahtikeisarit Oy:lle, Vasarakatu 8 D, 37150 Nokia,
+        info@rkrent.fi.
+      </p>
+      <a class="link" href="https://rkrent.fi/rekisteriseloste/">RK Rentin rekisteriseloste ↗</a></template
+    >
+    <!-- Inert until the production service and privacy policy have been approved. -->
+    <template id="customerFields"
+      ><fieldset disabled>
+        <legend>Varaajan tiedot</legend>
+        <label>Etu- ja sukunimi<input required autocomplete="name" name="name" /></label>
+        <label>Sähköposti<input required type="email" autocomplete="email" name="email" /></label>
+        <label>Puhelinnumero<input required type="tel" autocomplete="tel" name="phone" /></label>
+        <label>Yritys (valinnainen)<input autocomplete="organization" name="company" /></label>
+        <label>Lisätiedot<textarea name="notes"></textarea></label></fieldset
+    ></template>
+  </body>
+</html>

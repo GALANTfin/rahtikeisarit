@@ -1,0 +1,737 @@
+#booking {
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  background: #f3f4f2;
+  --gutter: clamp(22px, 4vw, 82px);
+  --col: 305px;
+}
+.bookBar,
+.toolbar,
+.searchForm,
+.navigation,
+.seg,
+.legend,
+.legend span,
+.ruler,
+.vehicleRow,
+.rowInfo,
+.total,
+.check,
+.dateRail {
+  display: flex;
+  align-items: center;
+}
+.bookBar {
+  padding: 18px var(--gutter);
+  gap: 20px;
+  background: #131416;
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 6;
+}
+.bookBar h2 {
+  padding: 0;
+  font-size: 34px;
+}
+.bookBar b {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 4px 9px;
+  border-radius: 3px;
+}
+.bookBar span {
+  font-size: 14px;
+  color: #ddd;
+  margin-left: auto;
+}
+.bookBar .close {
+  margin: 0;
+  position: static;
+  background: none;
+  color: white;
+  border-color: #fff6;
+}
+.bookBody {
+  max-width: 1840px;
+  margin: auto;
+  padding: 0 var(--gutter) 50px;
+}
+.notice,
+.hint,
+.legend,
+.empty {
+  font-size: 13px;
+  color: var(--mute);
+}
+.notice {
+  margin: 20px 0;
+}
+.notice a {
+  text-decoration: underline;
+  color: #161719;
+  margin-left: 10px;
+}
+#feedback:not(:empty),
+.warning {
+  padding: 10px 15px;
+  margin-bottom: 12px;
+  background: #ffecbc;
+  font-size: 14px;
+  color: #562900;
+  border-radius: 4px;
+}
+#feedback button {
+  display: inline-flex;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.withSummary {
+  grid-template-columns: minmax(0, 1fr) clamp(315px, 25vw, 410px);
+}
+.selector {
+  min-width: 0;
+}
+.searchForm,
+.summary,
+.review,
+.timeline {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.searchForm {
+  gap: 20px;
+  padding: 20px;
+  align-items: end;
+  flex-wrap: wrap;
+}
+.when {
+  display: flex;
+  align-items: end;
+  flex: 1;
+  gap: 6px;
+}
+.when label {
+  font-size: 13px;
+  font-weight: 600;
+  flex: 1;
+}
+#booking input:not([type='checkbox']),
+#booking select,
+.seg,
+#today {
+  background: #fff;
+  border: 1px solid #c9cbcd;
+  border-radius: 4px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 10px;
+}
+.when input {
+  display: block;
+  width: 100%;
+  margin-top: 7px;
+  min-width: 137px;
+}
+.when select {
+  max-width: 116px;
+}
+.ink {
+  background: var(--ink);
+  color: white;
+  min-height: 44px;
+}
+.ink:hover {
+  background: #343638;
+}
+.hint {
+  margin: 12px 0 24px;
+}
+.toolbar,
+.navigation {
+  gap: 12px;
+}
+#booking #category {
+  min-width: 165px;
+  margin-right: auto;
+}
+.seg {
+  padding: 3px;
+  gap: 4px;
+}
+.seg button {
+  padding: 8px 16px;
+  border-radius: 3px;
+}
+.seg [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.navigation {
+  justify-content: space-between;
+  margin: 18px 0 10px;
+  text-transform: capitalize;
+  font-size: 17px;
+}
+.navigation .round {
+  height: 44px;
+  width: 44px;
+  background: white;
+  border-color: var(--line);
+}
+.navigation .round:hover {
+  background: var(--ink);
+}
+.legend {
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.legend span {
+  gap: 6px;
+  font-size: 12px;
+}
+.legend span:before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: white;
+  border: 1px solid #c4c6c7;
+}
+.legend span:nth-child(2):before {
+  background: #c9b9b3;
+}
+.legend span:nth-child(3):before {
+  background: var(--gold);
+}
+.legend span:nth-child(4):before {
+  background: #e2e4e6;
+}
+.timeline {
+  overflow: auto;
+  max-height: 68vh;
+  scrollbar-width: thin;
+  isolation: isolate;
+}
+.ruler,
+.vehicleRow {
+  width: 100%;
+  min-width: calc(var(--col) + var(--cells) * var(--cell));
+  align-items: stretch;
+}
+.ruler {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #222428;
+  color: white;
+  text-align: center;
+  font-size: 13px;
+}
+.ruler > b,
+.rowInfo {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  flex: 0 0 var(--col);
+  text-align: left;
+  padding: 13px 15px;
+}
+.ruler > b {
+  background: #222428;
+  align-content: center;
+}
+.slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cells), minmax(var(--cell), 1fr));
+}
+.tick {
+  padding: 10px 0;
+  font-size: 12px;
+  line-height: 1.55;
+  border-left: 1px solid #fff2;
+  align-content: center;
+}
+.tick b {
+  display: block;
+  font-size: 14px;
+}
+.tick.now {
+  color: var(--gold);
+}
+.rowInfo {
+  background: #fff;
+  gap: 14px;
+  border-bottom: 1px solid #ddd;
+}
+.rowInfo:hover,
+.picked .rowInfo {
+  background: #fff5da;
+}
+.rowInfo img {
+  width: 83px;
+  height: 65px;
+  border-radius: 4px;
+}
+.rowInfo b {
+  font-size: 15px;
+}
+.rowInfo small {
+  display: block;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 400;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.slot {
+  background: #fff;
+  position: relative;
+  border-left: 1px solid #e1e3e3;
+  border-bottom: 1px solid #e1e3e3;
+  font-size: 16px;
+}
+.slot:disabled {
+  opacity: 1;
+  color: #97999a;
+  background: #edeef0;
+}
+.slot.reserved {
+  background: #dfd3cf;
+  color: #73554d;
+}
+.slot span {
+  position: absolute;
+  inset: auto 0 0;
+  height: 9px;
+}
+.slot i {
+  position: absolute;
+  background: #a77c70;
+  height: 100%;
+}
+.slot.chosen {
+  background: #ffcb3d;
+  color: #181819;
+}
+.slot:enabled:hover,
+.slot:focus-visible {
+  background: #fff0bd;
+  box-shadow: inset 0 0 0 2px #dfa60d;
+  color: black;
+}
+.empty {
+  padding: 32px;
+}
+.summary {
+  overflow: auto;
+  position: sticky;
+  top: 98px;
+  max-height: calc(100dvh - 116px);
+  scrollbar-width: thin;
+}
+.summary > img {
+  width: 100%;
+  height: clamp(140px, 14vw, 250px);
+}
+.sumText,
+.bottom {
+  padding: 20px;
+}
+.sumText {
+  padding-bottom: 0;
+}
+.sumText h3 {
+  margin: 4px 0 14px;
+}
+.sumText .specs {
+  font-size: 13px;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.sumText .icon {
+  width: 16px;
+}
+.sumText p,
+.sumText .line {
+  font-size: 13px;
+}
+.sumText p {
+  margin: 8px 0;
+}
+.bottom {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 1px solid var(--line);
+}
+.total {
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.total b {
+  font-size: 20px;
+}
+.bottom button,
+.bottom p {
+  margin-top: 14px;
+  width: 100%;
+}
+.verify {
+  max-width: 1130px;
+  margin: 36px auto;
+  grid-template-columns: minmax(0, 1fr) min(37%, 420px);
+}
+.review {
+  padding: clamp(24px, 4vw, 58px);
+}
+.review h2 {
+  margin-bottom: 26px;
+}
+.review h3,
+.review .btn,
+.review .check {
+  margin-top: 24px;
+}
+.review p {
+  margin: 12px 0 20px;
+}
+.review .link {
+  margin: 0 0 16px;
+}
+.check {
+  cursor: pointer;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  accent-color: #252628;
+  flex: none;
+}
+@media (max-width: 1200px) {
+  #booking {
+    --gutter: 24px;
+    --col: 260px;
+  }
+  .rowInfo {
+    padding: 10px;
+    gap: 9px;
+  }
+  .rowInfo img {
+    width: 68px;
+    height: 54px;
+  }
+  .layout {
+    gap: 14px;
+  }
+  .seg button {
+    padding: 7px 10px;
+  }
+  .searchForm {
+    gap: 12px;
+  }
+  .searchForm .btn {
+    flex: auto;
+  }
+}
+@media (max-width: 970px) {
+  #booking {
+    --gutter: 16px;
+    --col: 240px;
+  }
+  .layout.withSummary {
+    grid-template-columns: 1fr;
+  }
+  .summary {
+    position: static;
+    max-height: none;
+    display: grid;
+    grid-template-columns: 32% auto;
+    align-items: center;
+  }
+  .summary > img {
+    height: 100%;
+    max-height: 300px;
+  }
+  .bottom {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px;
+  }
+  .bottom button,
+  .bottom p {
+    margin: 0 0 0 auto;
+    width: auto;
+  }
+  .choose .summary {
+    position: sticky;
+    bottom: 0;
+    z-index: 4;
+    grid-template-columns: 110px auto;
+    box-shadow: 0 -6px 26px #0001;
+  }
+  .choose .summary > img {
+    height: 72px;
+  }
+  .choose .sumText {
+    padding: 8px 14px;
+  }
+  .choose .sumText h3 {
+    font-size: 22px;
+    margin: 0;
+  }
+  .choose .sumText .specs {
+    margin: 4px 0;
+  }
+  .choose .sumText .line,
+  .choose .sumText p {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .bookBar {
+    gap: 10px;
+    padding-block: 12px;
+  }
+  .bookBar h2 {
+    font-size: 26px;
+  }
+  .bookBar span {
+    display: none;
+  }
+  .bookBar .close {
+    margin-left: auto;
+  }
+  .notice {
+    margin: 12px 0;
+    font-size: 12px;
+  }
+  .notice a {
+    display: inline-block;
+    margin-left: 0;
+  }
+  .searchForm {
+    padding: 12px;
+    gap: 9px;
+  }
+  .when {
+    flex-basis: 100%;
+  }
+  .when label {
+    font-size: 12px;
+  }
+  #booking .when input,
+  #booking .when select {
+    font-size: 16px;
+    padding: 0 5px;
+  }
+  .when input {
+    margin-top: 3px;
+  }
+  .searchForm .btn {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .hint {
+    margin: 10px 0 16px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .seg {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  .seg button {
+    flex: 1;
+  }
+  .navigation {
+    font-size: 14px;
+    margin: 10px 0;
+  }
+  .legend {
+    gap: 7px 14px;
+    margin: 10px 0;
+  }
+  .legend span {
+    font-size: 11px;
+  }
+  .timeline {
+    background: none;
+    border: none;
+    max-height: none;
+    overflow: visible;
+  }
+  .dateRail,
+  .strip {
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+  .dateRail {
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+  .dateRail button {
+    min-width: max(var(--cell), calc((100% - 30px) / 7));
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  .dateRail button.active {
+    background: var(--gold);
+  }
+  .dateRail .tick.now {
+    color: #333;
+    box-shadow: inset 0 -3px #111;
+  }
+  .vehicleRow {
+    min-width: 0;
+    display: block;
+    background: white;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .rowInfo {
+    position: static;
+    width: 100%;
+    gap: 12px;
+  }
+  .rowInfo svg {
+    margin-left: auto;
+  }
+  .rowInfo[aria-expanded='true'] svg {
+    transform: rotate(180deg);
+  }
+  .rowInfo img {
+    width: 29%;
+    height: 82px;
+  }
+  .mobileChoice {
+    padding: 0 14px;
+    color: var(--mute);
+    font-size: 13px;
+    min-height: 44px;
+    align-content: center;
+  }
+  .mobileChoice button {
+    width: 100%;
+    min-height: 44px;
+    text-align: right;
+    font-size: 14px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .mobileChoice button svg {
+    margin-left: 10px;
+  }
+  .strip .tick {
+    background: #222428;
+    color: white;
+    text-align: center;
+  }
+  .strip .slot {
+    min-height: 52px;
+  }
+  .choose .summary {
+    border-radius: 8px 8px 0 0;
+    grid-template-columns: 77px auto;
+    margin: 0 -7px;
+  }
+  .choose .sumText small,
+  .choose .sumText .specs {
+    display: none;
+  }
+  .choose .summary > img {
+    height: 54px;
+  }
+  .bottom button {
+    min-height: 44px;
+  }
+  .bottom p {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .bottom {
+    gap: 6px;
+    padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  }
+  .total {
+    font-size: 13px;
+    display: block;
+  }
+  .total b {
+    font-size: 16px;
+    display: block;
+  }
+  .verify {
+    margin: 16px auto;
+  }
+  .verify .summary {
+    display: block;
+    grid-row: 1;
+  }
+  .verify .summary > img {
+    height: 185px;
+  }
+  .review {
+    padding: 18px;
+  }
+  .review .btn {
+    width: 100%;
+    padding: 0 14px;
+  }
+  .bookBody {
+    padding-bottom: 16px;
+  }
+}
+.past:not(.chosen) {
+  background: #eee !important;
+}
+.slot span i.elapsed {
+  background: #d5d7da;
+}
+.stickyTime {
+  display: none;
+}
+@media (max-width: 970px) {
+  .choose .sumText .stickyTime {
+    display: block;
+    color: #444;
+    font-size: 12px;
+    margin: 2px 0;
+  }
+  .choose .sumText {
+    padding: 7px 10px;
+  }
+  .choose .summary > img {
+    height: 100%;
+    max-height: 88px;
+  }
+}
+.navigation {
+  touch-action: pan-y;
+}

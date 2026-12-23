@@ -1,0 +1,45 @@
+"""Read-only Playwright checks. Pass the site root as the first argument."""
+import sys
+import shutil
+from playwright.sync_api import sync_playwright
+
+url = sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:3000/'
+errors = []
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    page = browser.new_page(reduced_motion="reduce",locale='fi-FI')
+    page.on('pageerror', lambda e: errors.append(str(e)))
+    page.on('response', lambda r: errors.append((r.url,r.status)) if r.status>=400 else None)
+    page.goto(url)
+    page.wait_for_selector('.card')
+    assert page.locator('.card').count()==17
+    for width in [320,360,390,430,768,1024,1440,1920,2560]:
+        page.set_viewport_size(dict(width=width,height=920))
+        assert page.evaluate('document.body.scrollWidth <= innerWidth'), width
+        page.click('#direct')
+        page.wait_for_selector('.rowInfo')
+        assert page.evaluate('booking.scrollWidth <= booking.clientWidth'), width
+        page.click('#booking .close')
+    for i,count in enumerate([17,3,4,3,3,4,17]):
+        page.click('[data-group="%d"]'%(i%6))
+        assert page.locator('.card').count()==count
+    for i in range(1,18):
+        page.click('.photo[data-detail="%d"]'%i)
+        n=page.locator('.thumbs button').count()
+        for j in range(n):
+            if j: page.click('.forward')
+            page.wait_for_function('document.querySelector(".large img").complete && document.querySelector(".large img").naturalWidth>0')
+        page.click('#detail .close')
+    page.click('#links [data-book]')
+    page.wait_for_selector('.rowInfo')
+    page.click('#search')
+    page.select_option('#category','2')
+    page.locator('.slot:enabled').first.click()
+    page.click('#continue')
+    page.check('#accept')
+    assert page.is_enabled('#submit')
+    page.reload()
+    page.wait_for_selector('#edit')
+    assert not page.is_enabled('#submit')
+    print('Browser checks complete', errors)
+    assert not errors
