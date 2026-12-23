@@ -17,33 +17,57 @@ const action = (v) =>
   v.day
     ? `<button class="btn gold" data-book="${v.id}">Varaa ${icon('arrow')}</button>`
     : `<a class="btn gold" href="https://wa.me/358405514877?text=${encodeURIComponent('Hei! Haluaisin kysyä lisää aiheesta ' + v.name.toLowerCase() + '.')}">Kysy lisää ${icon('up')}</a>`
+function updateOverview(v, index, step) {
+  const section = $('#sprinter')
+  const stage = $('.showroom')
+  section.setAttribute('aria-label', v.name)
+  $('.showroom .eyebrow').textContent = v.name
+  $('.showroom h2').textContent = v.model
+  $('.drawing').innerHTML = cutout(index, v).replaceAll('outline' + index, 'overview' + index)
+  const spec = key => v.specs.find(([k]) => k === key)?.[2]
+  const rows = v.group === 3 ? [
+    ['Istumapaikat', spec('people'), v.description],
+    ['Polttoaine', spec('fuel'), 'Tarkista polttoainemerkintä ennen tankkausta.'],
+    ['Ajokortti', spec('license'), 'Vuorokausihinta on ' + v.day + ' €.'],
+  ] : [
+    ['Kuormatila', spec('box').split(' × ')[0] + ' m', 'Sisämitat (p × l × k): ' + spec('box') + '.'],
+    ['Kantavuus', spec('weight'), v.description],
+    v.group === 4
+      ? ['Vuorokausihinta', v.day + ' €', 'Tarkista vetoauton sallittu vetomassa ja ajokortin riittävyys.']
+      : ['Ohjaamo', spec('people'), 'Tarvitset ' + v.lic + '-kortin.' + (spec('gear') ? ' Vaihteisto: ' + spec('gear') + '.' : '')],
+  ]
+  $$('.features article').forEach((article, i) => {
+    const [label, value, note] = rows[i]
+    article.querySelector('small').textContent = '0' + (i + 1) + ' / ' + label
+    article.querySelector('h3').textContent = value
+    article.querySelector('p').textContent = note
+  })
+  $('.measure span').textContent = rows[stage.dataset.phase || 0][1]
+  $('.features [data-book]').dataset.book = v.id
+  if (step) play($('.focusGrid'), [{ opacity: 0.35 }, { opacity: 1 }], 480)
+}
 function initShowcase() {
   const motion = matchMedia('(prefers-reduced-motion:no-preference)')
   const hero = $('.hero')
-  let slide = 0, timer, visible = false, paused = false
+  let slide = 0, timer, paused = false
   function schedule() {
     clearTimeout(timer)
-    if (!visible || paused || !motion.matches || document.hidden) return
+    if (paused || document.hidden) return
     timer = setTimeout(() => {
-      if ($('dialog[open], #links.open, #featured:focus-within, #direct:focus-visible') ||
-          (matchMedia('(hover:hover)').matches && $('#featured:hover, #direct:hover'))) schedule()
+      if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
+          $('#direct:active, #featured button:active, .features button:active')) schedule()
       else showcase(1)
-    }, 3000)
+    }, 5000)
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    schedule()
-  }).observe($('.scene'))
   document.addEventListener('visibilitychange', schedule)
-  motion.addEventListener('change', schedule)
-  hero.addEventListener('pointerdown', () => clearTimeout(timer))
-  for (const event of ['pointerup', 'pointercancel']) window.addEventListener(event, schedule)
+  window.addEventListener('pageshow', schedule)
   const toggle = document.createElement('button')
   toggle.className = 'round rotation'
   function rotationLabel() {
-    toggle.textContent = paused ? '▶' : 'Ⅱ'
+    toggle.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="' +
+      (paused ? 'M3 1L15 8L3 15Z' : 'M3 2h3v12H3zM10 2h3v12h-3z') + '"/></svg>' 
     toggle.setAttribute('aria-label', paused ? 'Jatka automaattista vaihtoa' : 'Pysäytä automaattinen vaihto')
-    $('#featured').setAttribute('aria-live', paused || !motion.matches ? 'polite' : 'off')
+    $('#featured').setAttribute('aria-live', paused ? 'polite' : 'off')
   }
   toggle.onclick = () => {
     paused = !paused
@@ -51,7 +75,6 @@ function initShowcase() {
     schedule()
   }
   $('#next').after(toggle)
-  motion.addEventListener('change', rotationLabel)
   rotationLabel()
   function showcase(step = 0) {
     slide = (slide + step + slides.length) % slides.length
@@ -63,13 +86,20 @@ function initShowcase() {
     $('#direct').dataset.book = v.id
     $('#featured').innerHTML =
       `<button data-detail="${v.id}"><small>${v.name}</small><strong>${v.model}</strong></button><div class="specs">${specs(v)}</div><button class="rate" data-book="${v.id}"><b>${v.half} €</b> / 12 h</button>`
+    updateOverview(v, slide, step)
     instruments(step)
     schedule()
   }
   showcase()
-  $('#prev').onclick = () => showcase(-1)
-  $('#next').onclick = () => showcase(1)
-  swipe($('.scene'), showcase)
+  function manual(step) {
+    paused = true
+    rotationLabel()
+    showcase(step)
+  }
+  $('#prev').onclick = () => manual(-1)
+  $('#next').onclick = () => manual(1)
+  swipe(hero, manual)
+  swipe($('.focusCar'), manual)
   hero.onpointermove = (e) => {
     if (motion.matches && e.pointerType === 'mouse')
       $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
@@ -240,7 +270,6 @@ document.addEventListener('click', (e) => {
   }
 })
 function initHome() {
-  $('.drawing').innerHTML = cutout(0, vehicle(2)).replaceAll('outline0', 'sprinterSpec')
   initMotion()
   
   

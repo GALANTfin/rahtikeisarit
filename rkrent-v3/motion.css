@@ -570,8 +570,11 @@ nav :is(button, a):hover:after {
 
 #detail .description { touch-action: pan-y pinch-zoom; }
 .rotation { font: 600 14px sans-serif; }
-@media (prefers-reduced-motion: reduce) {
-  .rotation { display: none; }
+.drawing svg { aspect-ratio: 2 / 1; height: auto; }
+.focusCar, .hero .under { touch-action: pan-y pinch-zoom; }
+.features h3 { overflow-wrap: anywhere; font-size: clamp(36px, 5vw, 88px); }
+@media (max-width: 740px) {
+  .features h3 { font-size: min(12vw, 58px); }
 }
 #kalusto h1 { font: var(--display); margin-top: 10px; }
 #kalusto a.eyebrow { display: inline-flex; align-items: center; min-height: 36px; }
