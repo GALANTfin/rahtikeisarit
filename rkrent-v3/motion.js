@@ -27,32 +27,35 @@ const rise = (el, delay = 0) =>
     delay,
   )
 
-export function switchVehicle(v, html, step) {
+export function switchVehicle(html, step) {
   const car = $('#car')
+  // The vehicle, its contact points and the floor shadow move as one SVG.
+  // Reuse the outgoing frame so its transform does not jump during a swipe.
   const old = car.firstElementChild
-  if (old && preference.matches) {
-    const copy = old.cloneNode(true)
-    copy.classList.add('departing')
-    copy.setAttribute('aria-hidden', 'true')
-    copy.innerHTML = copy.innerHTML.replaceAll('outline', 'exit' + performance.now().toFixed(0) + '-')
-    car.after(copy)
+  old?.nextElementSibling?.remove()
+  if (old && preference.matches && !old.style.visibility) {
+    const { transform, opacity } = getComputedStyle(old)
+    old.getAnimations().forEach((a) => a.cancel())
+    old.setAttribute('aria-hidden', 'true')
     const exit = play(
-      copy,
+      old,
       [
-        { opacity: 1 },
-        { transform: 'translate3d(' + (step > 0 ? 24 : -5) + '%,0,20px) scale(1.025)', opacity: 0 },
+        { transform, opacity },
+        { transform: 'translateX(' + (step > 0 ? 24 : -5) + '%) scale(1.025)', opacity: 0 },
       ],
       300,
       0,
       'cubic-bezier(.5,0,.8,.55)',
     )
-    exit.oncancel = exit.onfinish = () => copy.remove()
-  }
-  car.innerHTML = html
+    exit.oncancel = exit.onfinish = () => old.remove()
+  } else old?.remove()
+  car.insertAdjacentHTML('afterbegin', html)
   const model = car.firstElementChild
-  // Wait for the photograph before starting a switch, even on a cold cache.
+  model.style.visibility = 'hidden'
+  // On a cold cache, wait for the photo before revealing its shadow.
   function drive() {
     if (car.firstElementChild !== model) return
+    model.style.visibility = ''
     play(
       model,
       [
@@ -68,21 +71,7 @@ export function switchVehicle(v, html, step) {
       'cubic-bezier(.18,.67,.21,1)',
     )
   }
-  if (step) {
-    const source = new Image()
-    source.src = 'img/' + v.photos[0] + '.webp'
-    if (source.complete) drive()
-    else source.onload = drive
-  } else drive()
-  play(
-    $('.shadow'),
-    [
-      { opacity: 0, translate: '-14% 0', scale: '.76' },
-      { opacity: 0.92, translate: '0 0', scale: '1' },
-    ],
-    step ? 670 : 970,
-    step ? 130 : 240,
-  )
+  model.querySelector('image').addEventListener('load', drive, { once: true })
 }
 export function instruments(step) {
   const delay = step ? 135 : 680

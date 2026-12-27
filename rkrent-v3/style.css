@@ -265,6 +265,7 @@ nav .active:after {
   overflow: hidden;
 }
 .scene {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -314,10 +315,11 @@ nav .active:after {
   box-shadow: -18px 0 #ffffff12;
 }
 .floor {
-  top: 73%;
+  top: 63%;
+  mask-image: linear-gradient(90deg, transparent 40%, black 57%), linear-gradient(transparent, black 80%);
   background:
-    linear-gradient(90deg, #101113 7%, #101113d9 28%, transparent 75%),
-    linear-gradient(#55575a, #303134 45%, #101113 99%);
+    linear-gradient(90deg, #101113 0%, #101113d9 26%, transparent 73%),
+    linear-gradient(#505255, #36383a 48%, #101113);
   z-index: -2;
 }
 .floor:after {
@@ -389,37 +391,26 @@ em {
 .studio {
   position: absolute;
   right: -1%;
-  width: 56%;
+  width: 54.5%;
   height: 85%;
-  bottom: 6%;
+  bottom: 9%;
   perspective: 1600px;
   pointer-events: none;
 }
 #car {
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 98%;
   transform: rotateY(var(--tilt, 0));
   transition: transform 0.65s ease-out;
 }
 #car > svg {
-  width: 100%;
-  max-height: 100%;
-  overflow: visible;
-  filter: drop-shadow(0 10px 6px #0008);
-  transform-origin: 55% 90%;
-  animation: arrive 0.78s cubic-bezier(0.22, 0.7, 0.21, 1);
-}
-.shadow {
   position: absolute;
-  inset: auto 0 1% 0;
-  height: 28%;
-  border-radius: 50%;
-  transform: rotate(7deg);
-  background: #000;
-  filter: blur(16px);
-  opacity: 0.92;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 98%;
 }
 .under {
   min-height: clamp(106px, 8.5vw, 150px);
@@ -891,12 +882,6 @@ dialog h2 {
 .compareGrid p {
   margin: 12px 0;
 }
-@keyframes arrive {
-  from {
-    transform: translate3d(-6%, 0, 0) scale(0.93);
-    opacity: 0;
-  }
-}
 @keyframes fade {
   from {
     opacity: 0;
@@ -921,16 +906,6 @@ dialog h2 {
 h1 {
   font-size: min(7.05vw, 125px);
 }
-.studio {
-  width: 54.5%;
-  bottom: 9%;
-}
-.floor {
-  top: 67%;
-  background:
-    linear-gradient(90deg, #101113 0%, #101113d9 26%, transparent 73%),
-    linear-gradient(#505255, #36383a 48%, #101113);
-}
 .floor:after {
   transform: none;
   opacity: 0.34;
@@ -943,14 +918,6 @@ h1 {
 }
 .stripes {
   bottom: 30%;
-}
-#car > svg {
-  animation-duration: 0.6s;
-}
-.shadow {
-  inset: auto 0 0 1%;
-  height: 26%;
-  transform: rotate(9deg);
 }
 @media (max-width: 1230px) {
   :root {
@@ -1004,9 +971,6 @@ h1 {
   }
   .stage {
     min-height: 46vw;
-  }
-  .studio {
-    bottom: 12%;
   }
   .hero .round {
     width: 44px;
@@ -1065,7 +1029,6 @@ h1 {
     display: none;
   }
   .studio {
-    bottom: 15%;
     width: 54%;
   }
   .track {
@@ -1174,17 +1137,8 @@ h1 {
     width: min(94%, 480px);
     margin: 24px auto 18px;
     aspect-ratio: 1.55;
+    bottom: auto;
     right: auto;
-  }
-  #car {
-    position: absolute;
-    inset: 0;
-  }
-  #car > svg {
-    height: 100%;
-  }
-  .shadow {
-    filter: blur(8px);
   }
   .stripes {
     width: 45%;
@@ -1383,21 +1337,13 @@ h1 {
     transition: none !important;
   }
 }
-.shadow {
-  transform: rotate(11deg);
-  left: 3%;
-  bottom: 4%;
-  height: 24%;
-}
 @media (max-width: 740px) {
   .stripes {
     top: 52%;
   }
   .floor {
+    mask-image: none;
     top: 81%;
-  }
-  .shadow {
-    bottom: 2%;
   }
 }
 @media (max-width: 380px) {
@@ -1432,15 +1378,8 @@ h1 {
     gap: 6px 12px;
   }
 }
-.studio.reverse .shadow {
-  transform: rotate(-12deg);
-}
 @media (max-width: 740px) {
-  .studio {
-    touch-action: pan-y;
-  }
-  .large,
-  .scene {
+  .large {
     touch-action: pan-y;
   }
 }
@@ -1485,7 +1424,6 @@ h1 {
 
 /* Keep the vehicle and its controls in stable slots across the entire fleet. */
 @media (max-width: 740px) {
-  .hero .studio .departing { height: 100%; }
   #featured {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;

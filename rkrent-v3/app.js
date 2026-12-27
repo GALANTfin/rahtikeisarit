@@ -6,10 +6,10 @@ import {
   watchCards,
   unwatchCards,
   closePanel,
-} from './motion.js?v=compact7'
+} from './motion.js?v=studio15'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js?v=cutouts14'
+import { slides, cutout } from './studio.js?v=studio15'
 import { book } from './booking.js'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`
@@ -51,9 +51,8 @@ function initShowcase() {
   rotationLabel()
   function showcase(step = 0) {
     slide = (slide + step + slides.length) % slides.length
-    const v = vehicle(slides[slide][0])
-    $('.studio').classList.toggle('reverse', [8, 9, 10, 11].includes(v.id))
-    switchVehicle(v, cutout(slide, v), step)
+    const v = vehicle(slides[slide])
+    switchVehicle(cutout(v), step)
     $('#num').textContent = String(slide + 1).padStart(2, '0')
     $('.track').style.setProperty('--pos', slide)
     $('#direct').dataset.book = v.id

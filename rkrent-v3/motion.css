@@ -192,23 +192,10 @@ nav :is(button, a):hover:after {
 .rate b {
   display: inline-block;
 }
-.studio .departing {
-  position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: auto;
-  max-height: 100%;
-  pointer-events: none;
-}
-#car > svg,
 .intro > *,
 #featured > *,
 .card {
   animation: none;
-}
-#car > svg,
-.studio .departing {
-  transform-origin: 50% 90%;
 }
 #featured .specs span {
   will-change: auto;
