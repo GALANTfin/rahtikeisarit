@@ -1390,3 +1390,36 @@
     margin-left: 0;
   }
 }
+
+.charges {
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--stroke);
+}
+.charges h4 { margin: 0 0 8px; color: var(--gold); }
+.charge, .reviewTotal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.charge b, .charge strong { white-space: nowrap; }
+.charge strong { color: #b6d5bd; font-size: 13px; }
+.charge small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c1c5cb;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.charges p { margin: 8px 0; line-height: 1.48; }
+.reviewTotal {
+  border-block: 1px solid var(--stroke);
+  padding: 14px 0;
+  margin-top: 18px;
+}
+.reviewTotal b { color: var(--gold); font-size: 20px; }

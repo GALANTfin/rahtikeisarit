@@ -13,8 +13,8 @@ import {
   hourLabel,
   at,
   period,
-  quote,
-} from './time.js'
+  quote, breakdown, extras,
+} from './time.js?v=light16'
 import { field, openPicker } from './picker.js'
 import { rpc } from './api.js'
 
@@ -238,12 +238,28 @@ function timeline() {
   </div>`
 }
 function extraOptions() {
-  return [1, 2]
-    .map(
-      (n, i) =>
-        `<label class="check"><input type="checkbox" data-extra="${n}" ${state.gear & n ? 'checked' : ''}>${i ? 'Nokkakärryt · 10 € / vrk' : '10 muuttolaatikkoa · 5 € / vrk'}</label>`,
-    )
-    .join('')
+  return extras.map(({bit, title, rate}) =>
+    `<label class="check"><input type="checkbox" data-extra="${bit}" ${state.gear & bit ? 'checked' : ''}>${title} · ${rate} € / vrk</label>`,
+  ).join('')
+}
+
+function charges(v, h) {
+  if (h <= 0) return ''
+  const { base, days, items } = breakdown(v, h, state.gear)
+  const tariff = h === 12 ? '12 h' : days + ' × ' + v.day + ' € / vrk'
+  const included = v.group <= 3
+    ? `<div class="charge"><span>Ajokilometrit · 300 km</span><strong>Sisältyy</strong></div>
+       <p>Lisäkilometrit maksavat 0,30 €/km. Esimerkiksi 350 km:n ajosta tulee 15 € lisää. Polttoaine ei sisälly hintaan. Palauta tankki täynnä.</p>
+       <p>Omavastuu on 2 000 €. Sitä ei lisätä vuokraan.</p>`
+    : `<p>${conditions(v)}</p>`
+  return `<section class="charges" aria-label="Hintaerittely">
+    <h4>Hintaerittely</h4>
+    <div class="charge"><span>Vuokra · ${base ? tariff : h + ' h'}</span><b>${base ? base + ' €' : 'Tarjous'}</b></div>
+    ${items.map(item => `<div class="charge"><span>${item.title}<small>${days} × ${item.rate} € / vrk</small></span><b>+ ${item.amount} €</b></div>`).join('')}
+    ${!base ? '<p>Tälle ajalle ei ole kiinteää hintaa. Vuokraamo vahvistaa kokonaishinnan erikseen.</p>' : h > 24 ? '<p>Arvio perustuu vuorokausihintaan. Vuokraamo vahvistaa hinnan erikseen.</p>' : ''}
+    ${items.length ? '<p>Lisävarusteet veloitetaan alkavalta vuorokaudelta. Saatavuus vahvistetaan erikseen.</p>' : ''}
+    ${included}
+  </section>`
 }
 
 function summary() {
@@ -261,7 +277,6 @@ function summary() {
     return `<aside class="dock" aria-label="Valittu ajoneuvo">
  <button class="lift" id="expand" aria-label="Laajenna yhteenveto, ${v.name}, ${cost}" aria-expanded="false">
  ${picture(v, true)}<span><span class="dockLine"><strong>${v.name}</strong><b>${cost}</b></span><span class="dockPeriod">${msg ? 'Tarkista vuokra-aika' : interval()}</span></span></button>${next}</aside>`
-  const base = quote(v, h, 0)
   return `<aside class="summary ${docked ? 'sheet' : ''}" aria-label="Varauksen yhteenveto">
  ${docked ? '<button id="collapse" class="lift" aria-expanded="true" aria-label="Pienennä yhteenveto">Yhteenveto ' + icon('down') + '</button>' : ''}
  <div class="sumScroll">${picture(v, true)}
@@ -273,18 +288,17 @@ function summary() {
  <div class="line">Palautus <b>${dates(state.end)}</b></div>
  <div class="line">Kesto <b>${h > 0 ? h + ' h' : '–'}</b></div>
  ${!review && v.id <= 13 ? '<h4>Lisävarustetoiveet</h4>' + extraOptions() : ''}
- <div class="line">Vuokra <b>${base && h > 0 ? base + ' €' : 'Kysy tarjous'}</b></div>
- ${state.gear ? [1, 2].map((n) => (state.gear & n ? '<div class="line">' + (n === 1 ? '10 muuttolaatikkoa' : 'Nokkakärryt') + '<b>+ ' + Math.ceil(h / 24) * n * 5 + ' €</b></div>' : '')).join('') : ''}
- <p>${conditions(v)}</p>
+ ${charges(v, h)}
  </div></div>
  <div class="bottom">
- <div class="total">${h > 24 ? 'Hinta-arvio' : 'Hinta'} <b>${cost}</b></div>
+ <div class="total" aria-live="polite">${total && h > 24 ? 'Hinta-arvio' : 'Yhteensä'} <b>${cost}</b></div>
  ${msg ? '<p class="warning">' + msg + '</p>' : ''}
  ${!review && !receipt ? next : ''}
  </div></aside>`
 }
 
 function review() {
+  const amount = quote(vehicle(state.id), duration(), state.gear)
   return `<section class="review">
  <button class="link" id="edit">${icon('left')} Muokkaa varausta</button>
  <h2>Tarkista varaus</h2>
@@ -298,6 +312,7 @@ function review() {
  <h3>Nouto ja palautus</h3><p>Vasarakatu 8 D, 37150 Nokia. Kaikki ajat ovat Suomen aikaa. Muut kuin 12 ja 24 tunnin ajoneuvohinnat vahvistetaan erikseen. Usean vuorokauden arvio perustuu vuorokausihintaan.</p>
  <p>Testivaraus vapautuu automaattisesti 30 minuutissa. Henkilötietoja ei kerätä eikä maksua veloiteta.</p>
  <button class="link" data-legal="privacy">Tietosuojaseloste</button>
+ <div class="reviewTotal" aria-live="polite"><span>${amount && duration() > 24 ? 'Hinta-arvio' : 'Yhteensä'}</span><b>${amount ? amount + ' €' : 'Kysy tarjous'}</b></div>
  <label class="check"><input id="accept" type="checkbox">Hyväksyn vuokrausehdot ja ymmärrän, että kyseessä on demo.</label>
  <button class="link" data-legal="terms">Lue vuokrausehdot</button>
  <button class="btn gold" disabled id="submit">Tee testivaraus ${icon('arrow')}</button>
@@ -485,7 +500,11 @@ async function transaction(cancel = false) {
 dialog.addEventListener('change', (e) => {
   if (e.target.dataset.extra) {
     state.gear ^= +e.target.dataset.extra
+    if ($('#accept')) $('#accept').checked = false
     render()
+    for (const el of $$('.total b, .reviewTotal b')) {
+      animate(el, [{transform: 'translateY(5px)', opacity: .5}, {transform: 'none', opacity: 1}], 240)
+    }
   }
 })
 dialog.addEventListener('click', (e) => {

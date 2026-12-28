@@ -32,49 +32,55 @@ export function switchVehicle(html, step) {
   // The vehicle, its contact points and the floor shadow move as one SVG.
   // Reuse the outgoing frame so its transform does not jump during a swipe.
   const old = car.firstElementChild
+  let leaving
   old?.nextElementSibling?.remove()
   if (old && preference.matches && !old.style.visibility) {
     const { transform, opacity } = getComputedStyle(old)
     old.getAnimations().forEach((a) => a.cancel())
     old.setAttribute('aria-hidden', 'true')
-    const exit = play(
+    leaving = play(
       old,
       [
         { transform, opacity },
         { transform: 'translateX(' + (step > 0 ? 24 : -5) + '%) scale(1.025)', opacity: 0 },
       ],
-      300,
+      230,
       0,
       'cubic-bezier(.5,0,.8,.55)',
     )
-    exit.oncancel = exit.onfinish = () => old.remove()
+    leaving.oncancel = leaving.onfinish = () => old.remove()
   } else old?.remove()
   car.insertAdjacentHTML('afterbegin', html)
   const model = car.firstElementChild
   model.style.visibility = 'hidden'
   // On a cold cache, wait for the photo before revealing its shadow.
-  function drive() {
+  async function drive() {
+    if (leaving) await leaving.finished.catch(() => {})
     if (car.firstElementChild !== model) return
     model.style.visibility = ''
     play(
       model,
       [
         {
-          transform: 'perspective(1400px) translate3d(' + (step < 0 ? 34 : -8) + '%,-2%,-235px)',
+          transform: 'perspective(1400px) translate3d(' + (step < 0 ? 19 : -12) + '%,-2%,-235px)',
           opacity: 0,
         },
         { opacity: 1, offset: 0.34 },
         { transform: 'perspective(1400px) translate3d(0,0,0)', opacity: 1 },
       ],
-      step ? 700 : 1020,
-      step ? 165 : 240,
+      step ? 680 : 1020,
+      step ? 0 : 240,
       'cubic-bezier(.18,.67,.21,1)',
     )
   }
   model.querySelector('image').addEventListener('load', drive, { once: true })
 }
 export function instruments(step) {
-  const delay = step ? 135 : 680
+  const delay = step ? 215 : 680
+  if (step) play($('.stripes'), [
+    { translate: '0 0' }, { translate: (step > 0 ? '7%' : '-7%') + ' 0', offset: .36 },
+    { translate: '0 0' }
+  ], 810, 0, 'cubic-bezier(.36,0,.2,1)')
   reveal($('#featured button'), delay)
   $$('#featured .specs span').forEach((el, i) => rise(el, delay + 80 + i * 85))
   play(

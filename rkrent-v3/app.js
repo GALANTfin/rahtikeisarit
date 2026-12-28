@@ -6,11 +6,11 @@ import {
   watchCards,
   unwatchCards,
   closePanel,
-} from './motion.js?v=studio15'
+} from './motion.js?v=light16'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js?v=studio15'
-import { book } from './booking.js'
+import { slides, cutout } from './studio.js?v=light16'
+import { book } from './booking.js?v=light16'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`
 const action = (v) =>
@@ -22,15 +22,22 @@ function initShowcase() {
   const hero = $('.hero')
   $('.controls span').textContent = slides.length
   $('.track').style.setProperty('--count', slides.length)
-  let slide = 0, timer, paused = false
+  let slide = 0, timer, paused = !motion.matches
+  let reading = false
+  for (const zone of [$('.scene'), $('#featured')]) {
+    zone.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') { reading = true; schedule() }
+    })
+    zone.addEventListener('pointerleave', () => { reading = false; schedule() })
+  }
   function schedule() {
     clearTimeout(timer)
-    if (paused || document.hidden) return
+    if (paused || reading || document.hidden) return
     timer = setTimeout(() => {
       if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
-          $('#direct:active, #featured button:active')) schedule()
+          hero.matches(':has(:focus-visible:not(.rotation))') || hero.matches(':active')) schedule()
       else showcase(1)
-    }, 3000)
+    }, 6500)
   }
   document.addEventListener('visibilitychange', schedule)
   window.addEventListener('pageshow', schedule)
@@ -62,6 +69,9 @@ function initShowcase() {
     instruments(step)
     schedule()
   }
+  motion.addEventListener('change', () => {
+    if (!motion.matches) { paused = true; rotationLabel(); schedule() }
+  })
   showcase()
   function manual(step) {
     paused = true
@@ -87,7 +97,21 @@ $('#menu').onclick = () => menu(true)
 addEventListener('keydown', (e) => {
   if (e.key === 'Escape') menu()
 })
+const previews = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue
+    previews.unobserve(target)
+    const v = vehicle(+target.dataset.detail)
+    target.insertAdjacentHTML('afterbegin', cutout(v, true))
+    const svg = target.querySelector('svg')
+    svg.querySelector('image').addEventListener('load', () => {
+      svg.classList.add('ready')
+      play(svg, [{ opacity: 0, translate: '-5% 0' }, { opacity: 1, translate: '0 0' }], 520)
+    }, { once: true })
+  }
+}, { rootMargin: '350px' })
 function catalog(g = 0) {
+  previews.disconnect()
   const prior = $('#filters [aria-pressed=true]')?.getBoundingClientRect()
   unwatchCards()
   $('#filters').innerHTML = groups
@@ -98,13 +122,14 @@ function catalog(g = 0) {
     .map(
       (v, i) => `
  <article class="card" style="--i:${i % 3}">
- <button class="photo" data-detail="${v.id}" aria-label="${v.name}, katso kuvat${v.photos.length > 1 ? ', ' + v.photos.length + ' kuvaa' : ''}">${picture(v, true)}${v.photos.length > 1 ? `<span>${v.photos.length} kuvaa</span>` : ''}</button>
+ <button class="photo ${slides.includes(v.id) ? 'showcasePhoto' : ''}" data-detail="${v.id}" aria-label="${v.name}, katso kuvat${v.photos.length > 1 ? ', ' + v.photos.length + ' kuvaa' : ''}">${slides.includes(v.id) ? '' : picture(v, true)}${v.photos.length > 1 ? `<span>${v.photos.length} kuvaa</span>` : ''}</button>
  <div class="body"><small>${v.model}</small><h3>${v.name}</h3>
  ${v.specs.length ? `<div class="specs">${specs(v, 4)}</div>` : `<p>${v.description}</p>`}
  <div class="prices">${v.half ? `<b>${v.half} €</b> / 12 h <span></span>` : ''}${v.day ? `<b>${v.day} €</b> / ${v.half ? '24 h' : 'vrk'}` : 'Kysy tarjous'}</div>
  <div class="actions"><button class="link" data-detail="${v.id}">Katso lisätiedot</button>${action(v)}</div></div></article>`,
     )
     .join('')
+  $$('.showcasePhoto').forEach(el => previews.observe(el))
   watchCards()
   if (prior) {
     const target = $('#filters [aria-pressed=true]')

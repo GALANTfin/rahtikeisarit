@@ -572,3 +572,27 @@ nav :is(button, a):hover:after {
   .intro .actions { flex-wrap: wrap; }
   .intro .actions .btn { padding-inline: 12px; gap: 6px; }
 }
+
+/* A common 4:3 studio for the fleet. Full galleries retain their original framing. */
+.showcasePhoto {
+  background: radial-gradient(ellipse at 60% 65%, #52565b, #292c30 58%, #1c1e21);
+  isolation: isolate;
+}
+.showcasePhoto::before {
+  content: '';
+  position: absolute;
+  inset: 61% 0 0;
+  background: linear-gradient(#484b50, #1a1c1e);
+}
+.showcasePhoto > svg {
+  display: block;
+  position: relative;
+  width: 100%;
+  opacity: 0;
+  transition: transform .6s var(--ease);
+}
+.showcasePhoto > svg.ready { opacity: 1; }
+.showcasePhoto span { top: 10px; right: 10px; bottom: auto; }
+@media (hover:hover) {
+  .showcasePhoto:hover > svg { transform: scale(1.035); }
+}

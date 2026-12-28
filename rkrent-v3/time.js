@@ -41,7 +41,21 @@ export function period(day, view) {
   }
   return cells
 }
+export const extras = [
+  { bit: 1, title: '10 muuttolaatikkoa', rate: 5 },
+  { bit: 2, title: 'Nokkakärryt', rate: 10 },
+]
+
+export function breakdown(v, h, gear) {
+  const days = h > 0 ? Math.ceil(h / 24) : 0
+  const base = h === 12 ? v.half : h > 0 && h % 24 === 0 ? v.day * days : null
+  const items = extras.filter(({ bit }) => gear & bit).map(item => ({
+    ...item, amount: days * item.rate,
+  }))
+  const total = base ? items.reduce((sum, item) => sum + item.amount, base) : null
+  return { base, days, items, total }
+}
+
 export function quote(v, h, gear) {
-  const base = h === 12 ? v.half : h % 24 === 0 ? (v.day * h) / 24 : null
-  return base ? base + Math.ceil(h / 24) * ((gear & 1) * 5 + (gear & 2) * 5) : null
+  return breakdown(v, h, gear).total
 }

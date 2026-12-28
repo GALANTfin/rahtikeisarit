@@ -102,7 +102,14 @@ function markings(decals, id) {
 
 // Keep IDs unique while the outgoing and incoming frames share the stage.
 let frame = 0
-export function cutout(v) {
+// Normalize the midtones without clipping highlights on the white panels.
+const lighting = {
+  1: [1.01, .94], 2: [1, .95], 3: [1.04, .81], 4: [1, .94],
+  5: [1.02, .91], 6: [1.01, .86], 7: [1.04, .82], 8: [1.03, .86],
+  9: [1, .99], 10: [.98, 1.03], 11: [1.02, .88], 12: [.99, .95], 13: [1.02, .9],
+}
+export function cutout(v, card = false) {
+  const [gain, gamma] = lighting[v.id]
   const { x, angle, scale, contacts, floor, outline, decals = [] } = profiles[v.id]
   const photo = profiles[v.id].photo ?? v.photos[0]
   const [ax, ay] = contacts[0]
@@ -110,11 +117,17 @@ export function cutout(v) {
   const touches = contacts.map(([cx, cy, radius]) =>
     `<ellipse transform="translate(${cx} ${cy}) rotate(${-angle * Math.sign(scale)})" rx="${radius * 1.5}" ry="${radius * 0.24}" fill="url(#${id}-rubber)"/>`
   ).join('')
-  return `<svg viewBox="0 0 720 456" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${v.model}" xmlns="http://www.w3.org/2000/svg">
+  return `<svg viewBox="0 ${card ? -52 : -84} 720 540" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${v.model}" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <clipPath id="${id}-shape"><path clip-rule="evenodd" d="${outline}"/></clipPath>
       <filter id="${id}-soft" x="-35%" y="-70%" width="170%" height="240%">
         <feGaussianBlur stdDeviation="13 8"/>
+      </filter>
+      <filter id="${id}-light" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="saturate" values=".9"/>
+        <feComponentTransfer>
+          ${['R','G','B'].map(channel => `<feFunc${channel} type="gamma" amplitude="${gain}" exponent="${gamma}" offset="0"/>`).join('')}
+        </feComponentTransfer>
       </filter>
       <radialGradient id="${id}-rubber">
         <stop offset="0" stop-color="#000"/>
@@ -125,7 +138,7 @@ export function cutout(v) {
     <g transform="translate(${x} 446) rotate(${angle}) scale(${scale} ${Math.abs(scale)}) translate(${-ax} ${-ay})">
       <path d="${floor}" fill="#020203" stroke="#020203" stroke-width="9" stroke-linejoin="round" opacity=".9" filter="url(#${id}-soft)"/>
       ${touches}
-      <g clip-path="url(#${id}-shape)">
+      <g clip-path="url(#${id}-shape)" filter="url(#${id}-light)">
         <image id="${id}-photo" href="img/${photo}.webp" width="660" height="495"/>
         ${markings(decals, id)}
       </g>

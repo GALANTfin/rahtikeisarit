@@ -11,7 +11,7 @@ with sync_playwright() as pw:
         browser = getattr(pw, engine).launch(**options)
         page = browser.new_page(reduced_motion='reduce')
         page.goto(site)
-        page.locator('.rotation').click()
+        # Reduced motion starts with autoplay paused.
         page.evaluate('document.fonts.ready')
         count = int(page.locator('.controls span').inner_text())
         assert count == 13
