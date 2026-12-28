@@ -596,15 +596,6 @@ nav :is(button, a):hover:after {
 @media (hover:hover) {
   .showcasePhoto:hover > svg { transform: scale(1.035); }
 }
-.illustration, .showcasePhoto::after {
-  position: absolute;
-  color: #ccd0d5;
-  font: 400 11px/1.2 Inter, sans-serif;
-  letter-spacing: .02em;
-}
-.illustration { right: 1.8%; top: 100%; }
-.showcasePhoto::after { content: 'Havainnekuva'; left: 12px; bottom: 7px; }
 @media (max-width:740px) {
-  .illustration { font-size: 10px; }
   .studio { margin-bottom: 24px; }
 }

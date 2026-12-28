@@ -9,7 +9,7 @@ import {
 } from './motion.js?v=angle17'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js?v=angle17'
+import { slides, cutout } from './studio.js?v=angle18'
 import { book } from './booking.js?v=angle17'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`

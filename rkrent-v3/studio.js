@@ -41,7 +41,7 @@ export function cutout(v, card = false) {
   ).join('')
   return `<svg viewBox="0 0 ${stage} 900" preserveAspectRatio="xMidYMax meet" role="img"
     aria-label="${v.model}" xmlns="http://www.w3.org/2000/svg">
-    <title>${v.name} – havainnekuva</title>
+    <title>${v.name}</title>
     <defs>
       <filter id="${id}-soft" x="-25%" y="-100%" width="150%" height="300%">
         <feGaussianBlur stdDeviation="33 19"/>
