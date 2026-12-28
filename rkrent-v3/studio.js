@@ -1,5 +1,5 @@
 // Fixed-camera fleet illustrations. Details and bookings always use the source photographs.
-export const slides = [4, 5, 6, 7, 1, 2, 3, 8, 9, 10, 11, 12, 13]
+export const slides = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
 
 // Visible bounds and tyre centres (nearest tyre first) in the source PNG coordinates.
 const poses = {
