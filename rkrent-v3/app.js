@@ -272,15 +272,6 @@ function initHome() {
     'kalustosivun-paakuva',
     'galleriaan2',
     'etusivu-alas-oikealle',
-    'galleriaan1',
-    'infosivun-alas-oikealle',
-    'lmx1',
-    'lmx3',
-    'lmx4',
-    'lmx5',
-    'lmx6',
-    'lmx7',
-    'lmx8',
   ]
   let photo = 0
   function browse(n) {
