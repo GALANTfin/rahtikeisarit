@@ -401,16 +401,14 @@ em {
   position: absolute;
   inset: 0;
   transform-origin: 50% 98%;
-  transform: rotateY(var(--tilt, 0));
-  transition: transform 0.65s ease-out;
+
 }
 #car > svg {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto;
+  height: 100%;
   overflow: visible;
   transform-origin: 50% 98%;
 }
@@ -545,7 +543,7 @@ em {
 .photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background: #dededa;
 }
 .photo img {

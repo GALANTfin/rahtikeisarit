@@ -6,11 +6,11 @@ import {
   watchCards,
   unwatchCards,
   closePanel,
-} from './motion.js?v=light16'
+} from './motion.js?v=angle17'
 import { fleet, groups, vehicle, price, conditions } from './fleet.js'
 import { icon, $, $$, picture, specs, swipe, openDialog } from './ui.js'
-import { slides, cutout } from './studio.js?v=light16'
-import { book } from './booking.js?v=light16'
+import { slides, cutout } from './studio.js?v=angle17'
+import { book } from './booking.js?v=angle17'
 $$('[data-i]').forEach((i) => (i.outerHTML = icon(i.dataset.i)))
 const close = `<button class="close round" aria-label="Sulje">${icon('close')}</button>`
 const action = (v) =>
@@ -81,10 +81,7 @@ function initShowcase() {
   $('#prev').onclick = () => manual(-1)
   $('#next').onclick = () => manual(1)
   swipe(hero, manual)
-  hero.onpointermove = (e) => {
-    if (motion.matches && e.pointerType === 'mouse')
-      $('.studio').style.setProperty('--tilt', (e.clientX / innerWidth - 0.6) * 3 + 'deg')
-  }
+
 }
 function menu(toggle = false) {
   const open = toggle && !$('#links').classList.contains('open')

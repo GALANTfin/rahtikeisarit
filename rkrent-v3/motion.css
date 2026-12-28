@@ -573,7 +573,7 @@ nav :is(button, a):hover:after {
   .intro .actions .btn { padding-inline: 12px; gap: 6px; }
 }
 
-/* A common 4:3 studio for the fleet. Full galleries retain their original framing. */
+/* A common 16:9 studio for the fleet. Full galleries retain their original framing. */
 .showcasePhoto {
   background: radial-gradient(ellipse at 60% 65%, #52565b, #292c30 58%, #1c1e21);
   isolation: isolate;
@@ -581,8 +581,8 @@ nav :is(button, a):hover:after {
 .showcasePhoto::before {
   content: '';
   position: absolute;
-  inset: 61% 0 0;
-  background: linear-gradient(#484b50, #1a1c1e);
+  inset: 59% 0 0;
+  background: linear-gradient(#45484c, #191b1e);
 }
 .showcasePhoto > svg {
   display: block;
@@ -595,4 +595,16 @@ nav :is(button, a):hover:after {
 .showcasePhoto span { top: 10px; right: 10px; bottom: auto; }
 @media (hover:hover) {
   .showcasePhoto:hover > svg { transform: scale(1.035); }
+}
+.illustration, .showcasePhoto::after {
+  position: absolute;
+  color: #ccd0d5;
+  font: 400 11px/1.2 Inter, sans-serif;
+  letter-spacing: .02em;
+}
+.illustration { right: 1.8%; top: 100%; }
+.showcasePhoto::after { content: 'Havainnekuva'; left: 12px; bottom: 7px; }
+@media (max-width:740px) {
+  .illustration { font-size: 10px; }
+  .studio { margin-bottom: 24px; }
 }
