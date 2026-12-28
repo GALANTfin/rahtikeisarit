@@ -37,7 +37,7 @@ function initShowcase() {
       if ($('dialog[open], #links.open') || hero.getBoundingClientRect().bottom <= 0 ||
           hero.matches(':has(:focus-visible:not(.rotation))') || hero.matches(':active')) schedule()
       else showcase(1)
-    }, 6500)
+    }, 4000)
   }
   document.addEventListener('visibilitychange', schedule)
   window.addEventListener('pageshow', schedule)
