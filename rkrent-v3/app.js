@@ -285,7 +285,7 @@ function initHome() {
     img.alt = photo
       ? 'RK Rentin vuokrakalustoa, kuva ' + (photo + 1)
       : 'Rahtikeisareiden kuljetuskalustoa Nokialla'
-    $('.archiveNav span').textContent = String(photo + 1).padStart(2, '0') + ' / ' + archive.length
+    $('.archiveNav span').textContent = (photo + 1) + ' / ' + archive.length
   }
   $$('.archiveNav button').forEach((el, i) => (el.onclick = () => browse(i ? 1 : -1)))
   swipe($('.archive'), browse)
